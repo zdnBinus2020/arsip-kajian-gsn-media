@@ -147,6 +147,7 @@
 
   <script>
     var API_URL = 'https://script.google.com/macros/s/AKfycbzjDdeiJjXW15FVuLkVeOvOLCrbWKTNG3hMj9ymzrt2Dt4VZ7FnMqD02k0QLjntgfEO2g/exec?format=json';
+    var dataset = [];
     var selectedJenis = 'ALL';
 
     window.addEventListener('DOMContentLoaded', fetchKajian);
@@ -165,32 +166,6 @@
       emptyBox.classList.add('hidden');
       summaryText.textContent = 'Memuat data...';
       syncIcon.classList.add('animate-spin');
-
-      if (!API_URL || API_URL.indexOf('DEPLOYMENT_ID_ANDA') !== -1) {
-        setTimeout(function() {
-          syncIcon.classList.remove('animate-spin');
-          dataset = [
-            {
-              tanggal: '2026-12-13 18:30',
-              judul: "Qowaid Qur'aniyah Pertemuan #9",
-              jenis: 'Rutin',
-              lokasi: 'Masjid Al Amanah, Ciputat, Tangerang Selatan',
-              status: 'Terlaksana',
-              operator: 'Moan',
-              status_gdrive: 'Sudah Disimpan',
-              link_livestreaming: 'https://youtube.com/live/L1rjufQgOas?feature=share',
-              link_rekaman: 'https://drive.google.com/drive/folders/1e9TZXgnRV014yKN9jU97GdNwyD-Ye3_I?usp=drive_link',
-              link_rekaman_yt_4k: '',
-              catatan: ''
-            }
-          ];
-          populateBulanOptions(dataset);
-          populateStatusOptions(dataset);
-          loadingBox.classList.add('hidden');
-          filterList();
-        }, 250);
-        return;
-      }
 
       fetch(API_URL, { cache: 'no-store' })
         .then(function(res) {
@@ -220,9 +195,25 @@
         });
     }
 
+    function stripDayPrefix(val) {
+      return String(val || '').trim().replace(/^[A-Za-zÀ-ÿ]+,\s*/, '');
+    }
+
+    function extractDayPrefix(val) {
+      var m = String(val || '').trim().match(/^([A-Za-zÀ-ÿ]+),\s*/);
+      return m ? m[1] + ', ' : '';
+    }
+
     function extractYearMonth(val) {
       if (!val) return '';
-      var s = String(val).trim();
+      var s = stripDayPrefix(val);
+
+      var dashDmyMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})/);
+      if (dashDmyMatch) {
+        var yearDmy = Number(dashDmyMatch[3]);
+        if (yearDmy < 100) yearDmy += 2000;
+        return yearDmy + '-' + String(dashDmyMatch[2]).padStart(2, '0');
+      }
 
       var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
       if (isoMatch) {
@@ -231,9 +222,9 @@
 
       var slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
       if (slashMatch) {
-        var year = Number(slashMatch[3]);
-        if (year < 100) year += 2000;
-        return year + '-' + String(slashMatch[2]).padStart(2, '0');
+        var yearSlash = Number(slashMatch[3]);
+        if (yearSlash < 100) yearSlash += 2000;
+        return yearSlash + '-' + String(slashMatch[2]).padStart(2, '0');
       }
 
       return '';
@@ -479,7 +470,21 @@
 
     function formatDateTime(val) {
       if (!val) return '-';
-      var s = String(val).trim();
+      var rawStr = String(val).trim();
+      var hariPrefix = extractDayPrefix(rawStr);
+      var s = stripDayPrefix(rawStr);
+
+      var dashDmyMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (dashDmyMatch) {
+        var yearDmy = Number(dashDmyMatch[3]);
+        if (yearDmy < 100) yearDmy += 2000;
+        var d = new Date(yearDmy, Number(dashDmyMatch[2]) - 1, Number(dashDmyMatch[1]));
+        if (!isNaN(d.getTime())) {
+          var tgl = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          var jam = dashDmyMatch[4] ? ' • ' + String(dashDmyMatch[4]).padStart(2, '0') + ':' + dashDmyMatch[5] : '';
+          return hariPrefix + tgl + jam;
+        }
+      }
 
       var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
       if (isoMatch) {
@@ -487,23 +492,23 @@
         if (!isNaN(d1.getTime())) {
           var tgl1 = d1.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           var jam1 = isoMatch[4] ? ' • ' + String(isoMatch[4]).padStart(2, '0') + ':' + isoMatch[5] : '';
-          return tgl1 + jam1;
+          return hariPrefix + tgl1 + jam1;
         }
       }
 
       var slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
       if (slashMatch) {
-        var year = Number(slashMatch[3]);
-        if (year < 100) year += 2000;
-        var d2 = new Date(year, Number(slashMatch[2]) - 1, Number(slashMatch[1]));
+        var yearSlash = Number(slashMatch[3]);
+        if (yearSlash < 100) yearSlash += 2000;
+        var d2 = new Date(yearSlash, Number(slashMatch[2]) - 1, Number(slashMatch[1]));
         if (!isNaN(d2.getTime())) {
           var tgl2 = d2.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
           var jam2 = slashMatch[4] ? ' • ' + String(slashMatch[4]).padStart(2, '0') + ':' + slashMatch[5] : '';
-          return tgl2 + jam2;
+          return hariPrefix + tgl2 + jam2;
         }
       }
 
-      return s;
+      return rawStr;
     }
 
     function cleanUrl(raw) {
