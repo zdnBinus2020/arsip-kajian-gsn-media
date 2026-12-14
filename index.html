@@ -397,6 +397,24 @@
         gap: 12px;
         align-items: flex-start !important;
       }
+
+      .brand-logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 576px) {
+        .brand-logo {
+          width: 42px;
+          height: 42px;
+        }
+
+      .brand-wrapper {
+        gap: 10px !important;
+      }
+}
     }
   </style>
 </head>
@@ -414,8 +432,13 @@
   <nav class="topbar">
     <div class="page-container topbar-inner py-3">
       <div class="d-flex align-items-center justify-content-between gap-3">
-
+        <img
+          src="./logo.png"
+          alt="GSN Logo"
+          class="brand-logo"
+        >
         <div class="min-w-0">
+          
           <div class="brand-label">GSN • Arsip Kajian</div>
           <div class="brand-title">Gigih Surya Nugraha</div>
         </div>
