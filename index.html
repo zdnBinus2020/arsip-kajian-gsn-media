@@ -1,116 +1,89 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1C2232">
+
   <title>Arsip Kajian — Gigih Surya Nugraha</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Savate:wght@400..900&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Savate:wght@400..900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <style>
     :root {
-      --bs-body-bg: #1C2232;
-      --bs-body-color: #e6ecf8;
-      --bs-font-sans-serif: 'DM Mono', monospace;
-      --bs-border-color: rgba(148, 163, 184, 0.2);
+      --navy: #1C2232;
+      --navy-dark: #101420;
+      --navy-card: #181E2E;
+      --lime: #C8F500;
+      --white: #E6ECF8;
+      --muted: #94A3B8;
+      --blue: #93C5FD;
+      --border: rgba(148,163,184,.17);
+      --font-body: 'DM Mono', monospace;
+      --font-heading: 'Savate', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #1C2232;
-      color: #e6ecf8;
-      font-family: 'DM Mono', monospace;
+      margin: 0;
+      min-width: 320px;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
     }
 
-    body::selection {
-      background-color: #C8F500;
-      color: #1C2232;
+    ::selection {
+      background: var(--lime);
+      color: var(--navy);
     }
+
+    /* Typography */
 
     .font-savate {
-      font-family: 'Savate', sans-serif;
+      font-family: var(--font-heading);
     }
 
     .text-lime {
-      color: #C8F500 !important;
+      color: var(--lime) !important;
     }
 
     .bg-lime {
-      background-color: #C8F500 !important;
-      color: #1C2232 !important;
+      background: var(--lime) !important;
+      color: var(--navy) !important;
     }
 
-    .btn-lime {
-      background-color: #C8F500;
-      color: #1C2232;
-      border: 1px solid #C8F500;
-      font-weight: 500;
-    }
+    /* Background */
 
-    .btn-lime:hover,
-    .btn-lime:focus {
-      background-color: #b5de00;
-      color: #1C2232;
-      border-color: #b5de00;
-    }
-
-    .btn-outline-lime {
-      color: #C8F500;
-      border: 1px solid rgba(200, 245, 0, 0.45);
-      background-color: rgba(200, 245, 0, 0.08);
-    }
-
-    .btn-outline-lime:hover,
-    .btn-outline-lime:focus {
-      color: #C8F500;
-      border-color: rgba(200, 245, 0, 0.7);
-      background-color: rgba(200, 245, 0, 0.18);
-    }
-
-    .btn-ghost-dark {
-      color: #cbd5e1;
-      background-color: rgba(18, 23, 38, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-    }
-
-    .btn-ghost-dark:hover {
-      color: #f8fafc;
-      background-color: rgba(38, 47, 69, 0.92);
-    }
-
-    .btn-yt4k {
-      color: #bfdbfe;
-      background-color: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.42);
-    }
-
-    .btn-yt4k:hover {
-      color: #eff6ff;
-      background-color: rgba(37, 99, 235, 0.32);
-    }
-
-    .btn-live {
-      color: #fecdd3;
-      background-color: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.42);
-    }
-
-    .btn-live:hover {
-      color: #fff1f2;
-      background-color: rgba(244, 63, 94, 0.28);
-    }
-
-    /* Atmospheric electric blue blur & film grain */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #232d47 0%, #1C2232 52%, #101420 100%);
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          #232D47 0%,
+          var(--navy) 52%,
+          var(--navy-dark) 100%
+        );
     }
 
     .ambient-orb-1 {
@@ -121,8 +94,13 @@
       height: 65vw;
       max-width: 520px;
       max-height: 520px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(29, 78, 216, 0.08) 55%, transparent 75%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(37,99,235,.34),
+        rgba(29,78,216,.08) 55%,
+        transparent 75%
+      );
       filter: blur(56px);
     }
 
@@ -134,8 +112,13 @@
       height: 70vw;
       max-width: 560px;
       max-height: 560px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(30, 58, 138, 0.1) 55%, transparent 75%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(59,130,246,.22),
+        rgba(30,58,138,.1) 55%,
+        transparent 75%
+      );
       filter: blur(68px);
     }
 
@@ -144,317 +127,660 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.065;
+      opacity: .065;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .topbar-glass {
-      background: rgba(28, 34, 50, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-    }
+    /* Navbar */
 
-    .glass-panel {
-      background: rgba(24, 30, 46, 0.82);
+    .topbar-glass {
+      background: rgba(28,34,50,.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.17);
-      border-radius: 1rem;
+      border-bottom: 1px solid var(--border);
     }
+
+    .site-container {
+      width: min(100% - 32px, 820px);
+      margin-inline: auto;
+    }
+
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: clamp(145px, 24vw, 190px);
+      height: auto;
+      max-height: 86px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    /* Glass Panel */
+
+    .glass-panel {
+      min-width: 0;
+      background: rgba(24,30,46,.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    /* Buttons */
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--navy);
+      border: 1px solid var(--lime);
+      font-weight: 500;
+    }
+
+    .btn-lime:hover,
+    .btn-lime:focus {
+      background: #B5DE00;
+      color: var(--navy);
+      border-color: #B5DE00;
+    }
+
+    .btn-outline-lime {
+      color: var(--lime);
+      background: rgba(200,245,0,.08);
+      border: 1px solid rgba(200,245,0,.45);
+    }
+
+    .btn-outline-lime:hover {
+      color: var(--lime);
+      background: rgba(200,245,0,.18);
+      border-color: rgba(200,245,0,.7);
+    }
+
+    .btn-ghost-dark {
+      color: #CBD5E1;
+      background: rgba(18,23,38,.8);
+      border: 1px solid rgba(148,163,184,.28);
+    }
+
+    .btn-ghost-dark:hover {
+      color: #F8FAFC;
+      background: rgba(38,47,69,.92);
+    }
+
+    .btn-yt4k {
+      color: #BFDBFE;
+      background: rgba(37,99,235,.18);
+      border: 1px solid rgba(96,165,250,.42);
+    }
+
+    .btn-yt4k:hover {
+      color: #EFF6FF;
+      background: rgba(37,99,235,.32);
+    }
+
+    .btn-live {
+      color: #FECDD3;
+      background: rgba(244,63,94,.15);
+      border: 1px solid rgba(251,113,133,.42);
+    }
+
+    .btn-live:hover {
+      color: #FFF1F2;
+      background: rgba(244,63,94,.28);
+    }
+
+    /* Form */
 
     .form-control,
     .form-select {
-      background-color: rgba(18, 23, 38, 0.9);
-      color: #e6ecf8;
-      border-color: rgba(148, 163, 184, 0.25);
-      font-size: 0.8rem;
-      border-radius: 0.75rem;
+      background: rgba(18,23,38,.9);
+      color: var(--white);
+      border-color: rgba(148,163,184,.25);
+      border-radius: 12px;
+      font-size: .8rem;
+      min-height: 42px;
     }
 
     .form-control::placeholder {
-      color: #64748b;
+      color: #64748B;
     }
 
     .form-control:focus,
     .form-select:focus {
-      background-color: #121726;
-      color: #f8fafc;
-      border-color: #C8F500;
-      box-shadow: 0 0 0 0.2rem rgba(200, 245, 0, 0.2);
+      background: #121726;
+      color: #F8FAFC;
+      border-color: var(--lime);
+      box-shadow: 0 0 0 .2rem rgba(200,245,0,.2);
     }
 
     .form-select option {
-      background-color: #151b2b;
-      color: #e6ecf8;
+      background: #151B2B;
+      color: var(--white);
     }
 
-    @keyframes spin360 {
-      to { transform: rotate(360deg); }
+    /* Kajian Cards */
+
+    #kajianList {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .spin-anim {
-      animation: spin360 0.9s linear infinite;
+    .kajian-card {
+      min-width: 0;
+      overflow: hidden;
+      padding: 24px;
     }
 
-
-    /* Responsive layout: prevent card content and controls from colliding */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body { min-width: 320px; }
-    .container { width: min(100% - 2rem, 720px); }
-    main.container { padding-left: 0; padding-right: 0; }
-    .glass-panel { min-width: 0; }
-    #kajianList { min-width: 0; }
-    .kajian-card { min-width: 0; overflow: hidden; }
     .kajian-card__top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: .75rem 1rem;
+      gap: 12px 16px;
       min-width: 0;
+      margin-bottom: 16px;
     }
+
     .kajian-card__badges {
       display: flex;
       flex: 1 1 280px;
       flex-wrap: wrap;
       align-items: center;
-      gap: .4rem;
+      gap: 6px;
       min-width: 0;
     }
+
     .kajian-card__date {
       flex: 0 1 auto;
       max-width: 100%;
+      color: var(--blue);
+      font-size: .72rem;
       text-align: right;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
+
     .kajian-card__title {
       max-width: 100%;
+      margin-bottom: 12px;
+      color: var(--lime);
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.25;
       overflow-wrap: anywhere;
-      word-break: normal;
     }
+
     .kajian-card__details {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: .35rem;
+      grid-template-columns: minmax(0,1fr);
+      gap: 5px;
       min-width: 0;
+      color: #CBD5E1;
+      font-size: .76rem;
+      line-height: 1.65;
     }
+
     .kajian-card__detail {
       min-width: 0;
       overflow-wrap: anywhere;
-      line-height: 1.65;
     }
+
     .kajian-card__actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
       align-items: stretch;
-      gap: .5rem;
+      gap: 8px;
       min-width: 0;
-      padding-top: .85rem;
-      margin-top: .25rem;
+      padding-top: 14px;
+      margin-top: 4px;
     }
+
     .kajian-card__actions .btn {
+      min-height: 38px;
       max-width: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
       white-space: normal;
       overflow-wrap: anywhere;
       line-height: 1.35;
-      min-height: 38px;
+      font-size: .75rem;
     }
-    .kajian-card__actions .btn:focus-visible,
-    .chip-btn:focus-visible {
-      outline: 2px solid #C8F500;
+
+    /* Loading */
+
+    @keyframes spin360 {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spin-anim {
+      animation: spin360 .9s linear infinite;
+    }
+
+    /* Focus */
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--lime);
       outline-offset: 3px;
     }
 
-    @media (max-width: 575.98px) {
-      .container { width: min(100% - 1.25rem, 720px); }
-      nav.navbar { padding-top: .8rem !important; padding-bottom: .8rem !important; }
-      nav .navbar-brand { display: block; font-size: 1.2rem !important; line-height: 1.15 !important; }
-      nav .text-uppercase { font-size: .58rem !important; }
-      nav .btn { padding: .45rem .65rem !important; font-size: .72rem; }
-      main.container { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
-      #kajianList { gap: .85rem !important; }
-      .kajian-card { padding: 1rem !important; border-radius: .9rem; }
-      .kajian-card__top {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: .6rem;
-        margin-bottom: .8rem !important;
+    /* Tablet */
+
+    @media (max-width: 767.98px) {
+      .site-container {
+        width: min(100% - 28px, 820px);
       }
-      .kajian-card__badges { flex: 0 1 auto; gap: .35rem; }
-      .kajian-card__date {
-        text-align: left;
-        font-size: .7rem !important;
-        color: #a9c8f4 !important;
+
+      .kajian-card {
+        padding: 20px;
       }
-      .kajian-card__title {
-        font-size: 1.18rem !important;
-        line-height: 1.25 !important;
-        margin-bottom: .65rem !important;
-      }
-      .kajian-card__details { font-size: .74rem !important; }
-      .kajian-card__actions { justify-content: stretch; gap: .45rem; }
-      .kajian-card__actions .btn {
-        flex: 1 1 calc(50% - .45rem);
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: .55rem .5rem !important;
-        font-size: .7rem !important;
-      }
-      .kajian-card__actions .btn:only-child { flex-basis: 100%; }
-      #summaryText { line-height: 1.5; }
-      #jenisChips .btn { min-height: 36px; }
-      #emptyBox { padding: 2rem 1rem !important; }
     }
 
+    /* Mobile */
+
+    @media (max-width: 575.98px) {
+      .site-container {
+        width: min(100% - 24px, 820px);
+      }
+
+      nav.navbar {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+      }
+
+      .brand-logo {
+        width: clamp(125px, 39vw, 160px);
+        max-height: 76px;
+      }
+
+      nav .btn {
+        padding: 8px 10px !important;
+        font-size: .72rem;
+      }
+
+      main {
+        padding-top: 16px !important;
+        padding-bottom: 24px !important;
+      }
+
+      .kajian-card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .kajian-card__top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        margin-bottom: 12px;
+      }
+
+      .kajian-card__badges {
+        flex: 0 1 auto;
+        gap: 5px;
+      }
+
+      .kajian-card__date {
+        text-align: left;
+        font-size: .7rem;
+      }
+
+      .kajian-card__title {
+        font-size: 1.2rem;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .kajian-card__details {
+        font-size: .74rem;
+      }
+
+      .kajian-card__actions {
+        justify-content: stretch;
+        gap: 7px;
+      }
+
+      .kajian-card__actions .btn {
+        flex: 1 1 calc(50% - 7px);
+        padding: 9px 7px;
+        font-size: .7rem;
+        text-align: center;
+      }
+
+      .kajian-card__actions .btn:only-child {
+        flex-basis: 100%;
+      }
+
+      #jenisChips .btn {
+        min-height: 36px;
+      }
+
+      #summaryText {
+        line-height: 1.5;
+      }
+
+      #emptyBox {
+        padding: 32px 16px !important;
+      }
+    }
+
+    /* Small Mobile */
+
     @media (max-width: 360px) {
-      nav .d-flex { gap: .5rem !important; }
-      nav .navbar-brand { font-size: 1.05rem !important; }
-      nav .btn span { display: none; }
-      .kajian-card__actions .btn { flex-basis: 100%; }
+      nav .d-flex {
+        gap: 8px !important;
+      }
+
+      .brand-logo {
+        width: 122px;
+        max-height: 62px;
+      }
+
+      nav .btn span {
+        display: none;
+      }
+
+      .kajian-card__actions .btn {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
 
   </style>
 </head>
+
 <body>
 
-  <!-- Cinematic Blue Ambient Blur & Grain -->
+  <!-- Background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb-1"></div>
     <div class="ambient-orb-2"></div>
   </div>
+
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- Navbar -->
   <nav class="navbar sticky-top topbar-glass z-2 py-3">
-    <div class="container" style="max-width: 720px;">
+    <div class="site-container">
+
       <div class="d-flex align-items-center justify-content-between gap-3 w-100">
-        <div class="min-w-0">
-          <div class="text-uppercase fw-medium mb-1" style="font-size: 0.65rem; letter-spacing: 0.18em; color: #93c5fd;">
-            GSN • Arsip Kajian
-          </div>
-          <span class="navbar-brand mb-0 font-savate fst-italic fw-bold text-lime fs-4 lh-1 text-wrap">
-            Gigih Surya Nugraha
-          </span>
-        </div>
+
+        <a
+          class="brand-logo-link"
+          href="#"
+          aria-label="GSN — Arsip Kajian"
+        >
+          <img
+            src="Neon%20CSN%20Monogram%20Logo.webp"
+            class="brand-logo"
+            alt="GSN — Gigih Surya Nugraha"
+            fetchpriority="high"
+          >
+        </a>
+
         <button
           type="button"
           onclick="fetchKajian()"
           class="btn btn-outline-lime btn-sm rounded-3 d-inline-flex align-items-center gap-2 flex-shrink-0 px-3 py-2"
         >
-          <svg id="syncIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          <svg
+            id="syncIcon"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
           </svg>
+
           <span>Segarkan</span>
         </button>
+
       </div>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main class="container position-relative py-4" style="z-index: 10; max-width: 720px;">
+  <!-- Main -->
+  <main
+    class="site-container position-relative py-4"
+    style="z-index:10;"
+  >
 
-    <!-- Filter & Search -->
+    <!-- Filter -->
     <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4">
+
+      <!-- Search -->
       <div class="mb-3">
         <input
           id="keywordInput"
           type="search"
           oninput="filterList()"
           placeholder="Cari judul, lokasi, operator..."
-          class="form-control py-2.5 px-3"
-        />
+          class="form-control py-2 px-3"
+        >
       </div>
 
-      <!-- Filter Jenis Kajian -->
-      <div class="d-flex align-items-center gap-2 flex-wrap mb-3" id="jenisChips">
-        <button type="button" data-val="ALL" onclick="selectJenis('ALL')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn">
+      <!-- Jenis Kajian -->
+      <div
+        class="d-flex align-items-center gap-2 flex-wrap mb-3"
+        id="jenisChips"
+      >
+
+        <button
+          type="button"
+          data-val="ALL"
+          onclick="selectJenis('ALL')"
+          class="btn btn-sm rounded-pill px-3 py-1 btn-lime chip-btn"
+        >
           Semua Jenis
         </button>
-        <button type="button" data-val="Rutin" onclick="selectJenis('Rutin')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn">
+
+        <button
+          type="button"
+          data-val="Rutin"
+          onclick="selectJenis('Rutin')"
+          class="btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn"
+        >
           Rutin
         </button>
-        <button type="button" data-val="Tematik" onclick="selectJenis('Tematik')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn">
+
+        <button
+          type="button"
+          data-val="Tematik"
+          onclick="selectJenis('Tematik')"
+          class="btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn"
+        >
           Tematik
         </button>
+
       </div>
 
-      <!-- Filter Bulan, Status Kajian & Status GDrive -->
-      <div class="row g-2.5 mb-3">
+      <!-- Filters -->
+      <div class="row g-2 mb-3">
+
         <div class="col-12 col-sm-4">
-          <select id="bulanFilter" onchange="filterList()" aria-label="Filter Bulan Kajian" class="form-select py-2">
+          <select
+            id="bulanFilter"
+            onchange="filterList()"
+            aria-label="Filter Bulan Kajian"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Bulan</option>
           </select>
         </div>
+
         <div class="col-12 col-sm-4">
-          <select id="statusKajianFilter" onchange="filterList()" aria-label="Filter Status Kajian" class="form-select py-2">
+          <select
+            id="statusKajianFilter"
+            onchange="filterList()"
+            aria-label="Filter Status Kajian"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Status Kajian</option>
             <option value="Terlaksana">Terlaksana</option>
           </select>
         </div>
+
         <div class="col-12 col-sm-4">
-          <select id="gdriveFilter" onchange="filterList()" aria-label="Filter Status Google Drive" class="form-select py-2">
+          <select
+            id="gdriveFilter"
+            onchange="filterList()"
+            aria-label="Filter Status Google Drive"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Status GDrive</option>
             <option value="Sudah Disimpan">Sudah Disimpan</option>
             <option value="Belum Disimpan">Belum Disimpan</option>
           </select>
         </div>
+
       </div>
 
-      <div class="d-flex align-items-center justify-content-between pt-3 border-top" style="font-size: 0.75rem; color: #94a3b8;">
-        <span id="summaryText">Menghubungkan ke database...</span>
-        <button type="button" onclick="resetFilters()" class="btn btn-link p-0 text-decoration-none text-lime" style="font-size: 0.75rem;">
+      <!-- Summary -->
+      <div
+        class="d-flex align-items-center justify-content-between gap-3 pt-3 border-top"
+        style="font-size:.75rem;color:#94a3b8;"
+      >
+
+        <span id="summaryText">
+          Menghubungkan ke database...
+        </span>
+
+        <button
+          type="button"
+          onclick="resetFilters()"
+          class="btn btn-link p-0 text-decoration-none text-lime flex-shrink-0"
+          style="font-size:.75rem;"
+        >
           Reset
         </button>
+
       </div>
+
     </section>
 
     <!-- Loading -->
-    <div id="loadingBox" class="glass-panel p-4 text-center shadow">
-      <div class="spinner-border spinner-border-sm text-lime me-2" role="status"></div>
-      <span class="small" style="color: #cbd5e1;">Memuat arsip kajian...</span>
+    <div
+      id="loadingBox"
+      class="glass-panel p-4 text-center shadow"
+    >
+      <div
+        class="spinner-border spinner-border-sm text-lime me-2"
+        role="status"
+      ></div>
+
+      <span class="small" style="color:#CBD5E1;">
+        Memuat arsip kajian...
+      </span>
     </div>
 
-    <!-- Error Alert -->
-    <div id="errorBox" class="alert alert-danger d-none rounded-4 border-danger-subtle" style="background-color: rgba(127, 29, 29, 0.55); color: #fecaca;">
-      <div class="fw-semibold small">Gagal memuat data</div>
+    <!-- Error -->
+    <div
+      id="errorBox"
+      class="alert alert-danger d-none rounded-4 border-danger-subtle"
+      style="background:rgba(127,29,29,.55);color:#FECACA;"
+    >
+      <div class="fw-semibold small">
+        Gagal memuat data
+      </div>
+
       <div id="errorDetail" class="small mt-1"></div>
     </div>
 
     <!-- Kajian List -->
-    <section id="kajianList" class="d-flex flex-column gap-3.5 d-none"></section>
+    <section
+      id="kajianList"
+      class="d-none"
+    ></section>
 
-    <!-- Empty State -->
-    <div id="emptyBox" class="glass-panel p-5 text-center d-none">
-      <div class="fw-medium small" style="color: #e2e8f0;">Data kajian tidak ditemukan</div>
-      <div class="small mt-1" style="color: #94a3b8;">Coba kata kunci lain atau ubah filter yang dipilih.</div>
+    <!-- Empty -->
+    <div
+      id="emptyBox"
+      class="glass-panel p-5 text-center d-none"
+    >
+      <div class="fw-medium small" style="color:#E2E8F0;">
+        Data kajian tidak ditemukan
+      </div>
+
+      <div class="small mt-1" style="color:#94A3B8;">
+        Coba kata kunci lain atau ubah filter yang dipilih.
+      </div>
     </div>
 
   </main>
 
   <!-- Toast -->
-  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1080;">
-    <div id="liveToast" class="toast align-items-center border-0 rounded-pill px-3 py-1 bg-lime shadow" role="alert" aria-live="assertive" aria-atomic="true">
+  <div
+    class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
+    style="z-index:1080;"
+  >
+    <div
+      id="liveToast"
+      class="toast align-items-center border-0 rounded-pill px-3 py-1 bg-lime shadow"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
       <div class="d-flex">
-        <div id="toastMessage" class="toast-body small fw-medium py-1">Link disalin</div>
+        <div
+          id="toastMessage"
+          class="toast-body small fw-medium py-1"
+        >
+          Link disalin
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
+
+    /* =====================================
+       CONFIGURATION
+    ===================================== */
+
     var API_URL = 'https://script.google.com/macros/s/AKfycbwH1wwokKsZYYTFxdChfzMHPM5BrDBdS2-RSONUxuack0FszziMrPzb4JDrV6otghBK1A/exec?format=json';
+
     var dataset = [];
     var selectedJenis = 'ALL';
 
     window.addEventListener('DOMContentLoaded', fetchKajian);
 
+
+    /* =====================================
+       FETCH DATABASE
+    ===================================== */
+
     function fetchKajian() {
+
       var loadingBox = document.getElementById('loadingBox');
       var errorBox = document.getElementById('errorBox');
       var kajianList = document.getElementById('kajianList');
@@ -466,163 +792,407 @@
       errorBox.classList.add('d-none');
       kajianList.classList.add('d-none');
       emptyBox.classList.add('d-none');
+
       summaryText.textContent = 'Memuat data...';
       syncIcon.classList.add('spin-anim');
 
       fetch(API_URL, { cache: 'no-store' })
+
         .then(function(res) {
+
           if (!res.ok) {
-            throw new Error('Gagal terhubung ke endpoint (' + res.status + ')');
+            throw new Error(
+              'Gagal terhubung ke endpoint (' + res.status + ')'
+            );
           }
+
           return res.json();
+
         })
+
         .then(function(payload) {
+
           syncIcon.classList.remove('spin-anim');
+
           var rows = Array.isArray(payload)
             ? payload
-            : (payload && Array.isArray(payload.data) ? payload.data : []);
+            : (
+                payload && Array.isArray(payload.data)
+                  ? payload.data
+                  : []
+              );
+
           dataset = rows;
+
           populateBulanOptions(dataset);
           populateStatusOptions(dataset);
+
           loadingBox.classList.add('d-none');
+
           filterList();
+
         })
+
         .catch(function(err) {
+
           syncIcon.classList.remove('spin-anim');
+
           loadingBox.classList.add('d-none');
           errorBox.classList.remove('d-none');
+
           document.getElementById('errorDetail').textContent =
-            (err && err.message) || 'Pastikan URL Apps Script valid dan akses Web App diatur ke Anyone.';
+            (err && err.message) ||
+            'Pastikan URL Apps Script valid dan akses Web App diatur ke Anyone.';
+
           summaryText.textContent = '0 data';
+
         });
+
     }
+
+
+    /* =====================================
+       DATE FUNCTIONS
+    ===================================== */
 
     function stripDayPrefix(val) {
-      return String(val || '').trim().replace(/^[A-Za-zÀ-ÿ]+,\s*/, '');
+
+      return String(val || '')
+        .trim()
+        .replace(/^[A-Za-zÀ-ÿ]+,\s*/, '');
+
     }
+
 
     function extractDayPrefix(val) {
-      var m = String(val || '').trim().match(/^([A-Za-zÀ-ÿ]+),\s*/);
+
+      var m = String(val || '')
+        .trim()
+        .match(/^([A-Za-zÀ-ÿ]+),\s*/);
+
       return m ? m[1] + ', ' : '';
+
     }
 
+
     function extractYearMonth(val) {
+
       if (!val) return '';
+
       var s = stripDayPrefix(val);
 
-      var dashDmyMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})/);
+      var dashDmyMatch = s.match(
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})/
+      );
+
       if (dashDmyMatch) {
+
         var yearDmy = Number(dashDmyMatch[3]);
+
         if (yearDmy < 100) yearDmy += 2000;
-        return yearDmy + '-' + String(dashDmyMatch[2]).padStart(2, '0');
+
+        return yearDmy + '-' +
+          String(dashDmyMatch[2]).padStart(2, '0');
+
       }
 
-      var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      var isoMatch = s.match(
+        /^(\d{4})-(\d{1,2})-(\d{1,2})/
+      );
+
       if (isoMatch) {
-        return isoMatch[1] + '-' + String(isoMatch[2]).padStart(2, '0');
+
+        return isoMatch[1] + '-' +
+          String(isoMatch[2]).padStart(2, '0');
+
       }
 
-      var slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      var slashMatch = s.match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/
+      );
+
       if (slashMatch) {
+
         var yearSlash = Number(slashMatch[3]);
+
         if (yearSlash < 100) yearSlash += 2000;
-        return yearSlash + '-' + String(slashMatch[2]).padStart(2, '0');
+
+        return yearSlash + '-' +
+          String(slashMatch[2]).padStart(2, '0');
+
       }
 
       return '';
+
     }
+
 
     function formatMonthLabel(ym) {
+
       var parts = String(ym).split('-');
+
       if (parts.length !== 2) return ym;
-      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+
+      var d = new Date(
+        Number(parts[0]),
+        Number(parts[1]) - 1,
+        1
+      );
+
       if (isNaN(d.getTime())) return ym;
-      return d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+      return d.toLocaleDateString('id-ID', {
+        month: 'long',
+        year: 'numeric'
+      });
+
     }
 
+
+    function formatDateTime(val) {
+
+      if (!val) return '-';
+
+      var rawStr = String(val).trim();
+
+      var hariPrefix = extractDayPrefix(rawStr);
+
+      var s = stripDayPrefix(rawStr);
+
+      var patterns = [
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/,
+        /^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/,
+        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
+      ];
+
+      for (var i = 0; i < patterns.length; i++) {
+
+        var match = s.match(patterns[i]);
+
+        if (!match) continue;
+
+        var year;
+        var month;
+        var day;
+        var hour;
+        var minute;
+
+        if (i === 1) {
+
+          year = Number(match[1]);
+          month = Number(match[2]);
+          day = Number(match[3]);
+          hour = match[4];
+          minute = match[5];
+
+        } else {
+
+          day = Number(match[1]);
+          month = Number(match[2]);
+          year = Number(match[3]);
+
+          if (year < 100) year += 2000;
+
+          hour = match[4];
+          minute = match[5];
+
+        }
+
+        var date = new Date(year, month - 1, day);
+
+        if (isNaN(date.getTime())) continue;
+
+        var formatted = date.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        var time = hour
+          ? ' • ' + String(hour).padStart(2, '0') + ':' + minute
+          : '';
+
+        return hariPrefix + formatted + time;
+
+      }
+
+      return rawStr;
+
+    }
+
+
+    /* =====================================
+       FILTER OPTIONS
+    ===================================== */
+
     function populateBulanOptions(rows) {
+
       var selectEl = document.getElementById('bulanFilter');
+
       var currentVal = selectEl.value;
+
       var monthSet = new Set();
 
       rows.forEach(function(r) {
+
         var ym = extractYearMonth(r.tanggal);
+
         if (ym) monthSet.add(ym);
+
       });
 
-      var sortedMonths = Array.from(monthSet).sort(function(a, b) {
-        return a < b ? 1 : (a > b ? -1 : 0);
-      });
+      var sortedMonths = Array.from(monthSet).sort(
+        function(a, b) {
+          return a < b ? 1 : (a > b ? -1 : 0);
+        }
+      );
 
-      var options = ['<option value="ALL">Semua Bulan</option>'];
+      var options = [
+        '<option value="ALL">Semua Bulan</option>'
+      ];
+
       sortedMonths.forEach(function(ym) {
-        options.push('<option value="' + esc(ym) + '">' + esc(formatMonthLabel(ym)) + '</option>');
+
+        options.push(
+          '<option value="' + esc(ym) + '">' +
+          esc(formatMonthLabel(ym)) +
+          '</option>'
+        );
+
       });
 
       selectEl.innerHTML = options.join('');
-      var exists = Array.from(selectEl.options).some(function(opt) {
-        return opt.value === currentVal;
-      });
+
+      var exists = Array.from(selectEl.options).some(
+        function(opt) {
+          return opt.value === currentVal;
+        }
+      );
+
       selectEl.value = exists ? currentVal : 'ALL';
+
     }
 
+
     function populateStatusOptions(rows) {
+
       var selectEl = document.getElementById('statusKajianFilter');
+
       var currentVal = selectEl.value;
+
       var seen = new Set(['Terlaksana']);
 
       rows.forEach(function(r) {
+
         var st = String(r.status || '').trim();
+
         if (st) seen.add(st);
+
       });
 
-      var options = ['<option value="ALL">Semua Status Kajian</option>'];
+      var options = [
+        '<option value="ALL">Semua Status Kajian</option>'
+      ];
+
       Array.from(seen).forEach(function(st) {
-        options.push('<option value="' + esc(st) + '">' + esc(st) + '</option>');
+
+        options.push(
+          '<option value="' + esc(st) + '">' +
+          esc(st) +
+          '</option>'
+        );
+
       });
 
       selectEl.innerHTML = options.join('');
-      var exists = Array.from(selectEl.options).some(function(opt) {
-        return opt.value === currentVal;
-      });
+
+      var exists = Array.from(selectEl.options).some(
+        function(opt) {
+          return opt.value === currentVal;
+        }
+      );
+
       selectEl.value = exists ? currentVal : 'ALL';
+
     }
+
+
+    /* =====================================
+       FILTER ACTIONS
+    ===================================== */
 
     function selectJenis(val) {
+
       selectedJenis = val;
-      document.querySelectorAll('.chip-btn').forEach(function(btn) {
-        var active = btn.getAttribute('data-val') === val;
-        btn.className = active
-          ? 'btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn'
-          : 'btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn';
-      });
+
+      document.querySelectorAll('.chip-btn').forEach(
+        function(btn) {
+
+          var active = btn.getAttribute('data-val') === val;
+
+          btn.className = active
+            ? 'btn btn-sm rounded-pill px-3 py-1 btn-lime chip-btn'
+            : 'btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn';
+
+        }
+      );
+
       filterList();
+
     }
 
+
     function resetFilters() {
+
       document.getElementById('keywordInput').value = '';
       document.getElementById('bulanFilter').value = 'ALL';
       document.getElementById('statusKajianFilter').value = 'ALL';
       document.getElementById('gdriveFilter').value = 'ALL';
+
       selectJenis('ALL');
+
     }
 
+
     function filterList() {
-      var q = (document.getElementById('keywordInput').value || '').trim().toLowerCase();
+
+      var q = (
+        document.getElementById('keywordInput').value || ''
+      ).trim().toLowerCase();
+
       var bulanVal = document.getElementById('bulanFilter').value;
-      var statusKajianVal = document.getElementById('statusKajianFilter').value;
-      var gdriveVal = document.getElementById('gdriveFilter').value;
+
+      var statusKajianVal =
+        document.getElementById('statusKajianFilter').value;
+
+      var gdriveVal =
+        document.getElementById('gdriveFilter').value;
 
       var filtered = dataset.filter(function(row) {
-        var jenis = String(row.jenis || '').trim();
-        var ym = extractYearMonth(row.tanggal);
-        var statusKajian = String(row.status || '').trim();
-        var statusGdrive = String(row.status_gdrive || '').trim();
 
-        var matchJenis = selectedJenis === 'ALL' || jenis.toLowerCase() === selectedJenis.toLowerCase();
-        var matchBulan = bulanVal === 'ALL' || ym === bulanVal;
-        var matchStatusKajian = statusKajianVal === 'ALL' || statusKajian.toLowerCase() === statusKajianVal.toLowerCase();
-        var matchGdrive = gdriveVal === 'ALL' || statusGdrive.toLowerCase() === gdriveVal.toLowerCase();
+        var jenis = String(row.jenis || '').trim();
+
+        var ym = extractYearMonth(row.tanggal);
+
+        var statusKajian = String(row.status || '').trim();
+
+        var statusGdrive =
+          String(row.status_gdrive || '').trim();
+
+        var matchJenis =
+          selectedJenis === 'ALL' ||
+          jenis.toLowerCase() === selectedJenis.toLowerCase();
+
+        var matchBulan =
+          bulanVal === 'ALL' || ym === bulanVal;
+
+        var matchStatusKajian =
+          statusKajianVal === 'ALL' ||
+          statusKajian.toLowerCase() === statusKajianVal.toLowerCase();
+
+        var matchGdrive =
+          gdriveVal === 'ALL' ||
+          statusGdrive.toLowerCase() === gdriveVal.toLowerCase();
 
         var textBlob = [
           row.judul,
@@ -634,194 +1204,326 @@
           row.jenis,
           row.status_gdrive
         ]
-          .map(function(x) { return String(x || '').toLowerCase(); })
+          .map(function(x) {
+            return String(x || '').toLowerCase();
+          })
           .join(' ');
 
-        var matchKeyword = !q || textBlob.indexOf(q) !== -1;
-        return matchJenis && matchBulan && matchStatusKajian && matchGdrive && matchKeyword;
+        var matchKeyword =
+          !q || textBlob.indexOf(q) !== -1;
+
+        return (
+          matchJenis &&
+          matchBulan &&
+          matchStatusKajian &&
+          matchGdrive &&
+          matchKeyword
+        );
+
       });
 
       renderList(filtered);
+
     }
 
+
+    /* =====================================
+       RENDER KAJIAN
+    ===================================== */
+
     function renderList(items) {
+
       var kajianList = document.getElementById('kajianList');
+
       var emptyBox = document.getElementById('emptyBox');
+
       var summaryText = document.getElementById('summaryText');
 
-      summaryText.textContent = items.length + ' dari ' + dataset.length + ' kajian';
+      summaryText.textContent =
+        items.length + ' dari ' + dataset.length + ' kajian';
 
       if (!items.length) {
+
         kajianList.classList.add('d-none');
         kajianList.innerHTML = '';
+
         emptyBox.classList.remove('d-none');
+
         return;
+
       }
 
       emptyBox.classList.add('d-none');
+
       kajianList.classList.remove('d-none');
 
       kajianList.innerHTML = items.map(function(row) {
+
         var judul = esc(row.judul || 'Tanpa Judul');
+
         var tanggal = esc(formatDateTime(row.tanggal));
+
         var jenisRaw = String(row.jenis || 'Umum').trim();
+
         var jenis = esc(jenisRaw);
+
         var lokasi = esc(row.lokasi || '-');
+
         var operator = esc(row.operator || '-');
+
         var statusAgenda = String(row.status || '').trim();
-        var statusGdrive = String(row.status_gdrive || '').trim();
+
+        var statusGdrive =
+          String(row.status_gdrive || '').trim();
+
         var catatan = String(row.catatan || '').trim();
 
         var rekamanUrl = cleanUrl(row.link_rekaman);
+
         var yt4kUrl = cleanUrl(row.link_rekaman_yt_4k);
+
         var liveUrl = cleanUrl(row.link_livestreaming);
 
-        var isTematik = jenisRaw.toLowerCase() === 'tematik';
-        var jenisBadgeStyle = isTematik
-          ? 'background-color: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35);'
-          : 'background-color: rgba(200, 245, 0, 0.16); color: #C8F500; border: 1px solid rgba(200, 245, 0, 0.35);';
+        var isTematik =
+          jenisRaw.toLowerCase() === 'tematik';
 
-        var isSaved = statusGdrive.toLowerCase().indexOf('sudah') !== -1;
+        var jenisBadgeStyle = isTematik
+          ? 'background-color:rgba(59,130,246,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.35);'
+          : 'background-color:rgba(200,245,0,.16);color:#C8F500;border:1px solid rgba(200,245,0,.35);';
+
+        var isSaved =
+          statusGdrive.toLowerCase().indexOf('sudah') !== -1;
+
         var gdriveBadgeStyle = isSaved
-          ? 'background-color: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);'
-          : 'background-color: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35);';
+          ? 'background-color:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);'
+          : 'background-color:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.35);';
 
         var agendaBadge = statusAgenda
-          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="background-color: rgba(51, 65, 85, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.68rem;">' + esc(statusAgenda) + '</span>'
+          ? '<span class="badge rounded-pill fw-normal px-2 py-1" style="background-color:rgba(51,65,85,.85);color:#cbd5e1;border:1px solid rgba(148,163,184,.25);font-size:.68rem;">' +
+            esc(statusAgenda) +
+            '</span>'
           : '';
 
         var gdriveBadge = statusGdrive
-          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="' + gdriveBadgeStyle + ' font-size: 0.68rem;">GDrive: ' + esc(statusGdrive) + '</span>'
+          ? '<span class="badge rounded-pill fw-normal px-2 py-1" style="' +
+            gdriveBadgeStyle +
+            'font-size:.68rem;">GDrive: ' +
+            esc(statusGdrive) +
+            '</span>'
           : '';
 
         var actionButtons = [];
+
         if (rekamanUrl) {
+
           actionButtons.push(
-            '<button type="button" onclick="copyLink(\'' + esc(rekamanUrl) + '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Salin Link</button>'
+            '<button type="button" onclick="copyLink(\'' +
+            esc(rekamanUrl) +
+            '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-3">' +
+            'Salin Link</button>'
           );
+
           actionButtons.push(
-            '<a href="' + esc(rekamanUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Rekaman GDrive</a>'
+            '<a href="' +
+            esc(rekamanUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3">' +
+            'Rekaman GDrive</a>'
           );
+
         }
+
         if (yt4kUrl) {
+
           actionButtons.push(
-            '<a href="' + esc(yt4kUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt4k rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">YT 4K</a>'
+            '<a href="' +
+            esc(yt4kUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt4k rounded-3 px-3">' +
+            'YT 4K</a>'
           );
+
         }
+
         if (liveUrl) {
+
           actionButtons.push(
-            '<a href="' + esc(liveUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-live rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Livestream</a>'
+            '<a href="' +
+            esc(liveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-live rounded-3 px-3">' +
+            'Livestream</a>'
           );
+
         }
 
         var actionsHtml = actionButtons.length
-          ? '<div class="kajian-card__actions">' + actionButtons.join('') + '</div>'
-          : '<div class="kajian-card__actions"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
+
+          ? '<div class="kajian-card__actions">' +
+            actionButtons.join('') +
+            '</div>'
+
+          : '<div class="kajian-card__actions">' +
+            '<span class="badge rounded-3 fw-normal px-3 py-2" style="background-color:rgba(30,41,59,.75);color:#64748b;border:1px solid rgba(148,163,184,.15);font-size:.75rem;">Belum Ada Link</span>' +
+            '</div>';
 
         var catatanHtml = catatan
-          ? '<div class="p-3 rounded-3 small text-break mt-2 mb-1" style="background-color: rgba(18, 23, 38, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.18); white-space: pre-line; font-size: 0.75rem; line-height: 1.55;">' + esc(catatan) + '</div>'
+
+          ? '<div class="p-3 rounded-3 small text-break mt-2 mb-1" style="background-color:rgba(18,23,38,.85);color:#cbd5e1;border:1px solid rgba(148,163,184,.18);white-space:pre-line;font-size:.75rem;line-height:1.55;">' +
+            esc(catatan) +
+            '</div>'
+
           : '';
 
         return (
-          '<article class="glass-panel kajian-card p-4 shadow">' +
-            '<div class="kajian-card__top mb-3">' +
+
+          '<article class="glass-panel kajian-card shadow">' +
+
+            '<div class="kajian-card__top">' +
+
               '<div class="kajian-card__badges">' +
-                '<span class="badge rounded-pill fw-medium px-2.5 py-1" style="' + jenisBadgeStyle + ' font-size: 0.68rem;">' + jenis + '</span>' +
+
+                '<span class="badge rounded-pill fw-medium px-2 py-1" style="' +
+                jenisBadgeStyle +
+                'font-size:.68rem;">' +
+                jenis +
+                '</span>' +
+
                 agendaBadge +
+
                 gdriveBadge +
+
               '</div>' +
-              '<time class="small kajian-card__date" style="color: #93c5fd; font-size: 0.72rem;">' + tanggal + '</time>' +
+
+              '<time class="kajian-card__date">' +
+              tanggal +
+              '</time>' +
+
             '</div>' +
-            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2.5 text-break kajian-card__title">' + judul + '</h2>' +
-            '<div class="small mb-2 text-break kajian-card__details" style="color: #cbd5e1; font-size: 0.76rem; line-height: 1.6;">' +
-              '<div class="kajian-card__detail"><span style="color: #94a3b8;">Lokasi:</span> ' + lokasi + '</div>' +
-              '<div class="kajian-card__detail"><span style="color: #94a3b8;">Operator:</span> ' + operator + '</div>' +
+
+            '<h2 class="kajian-card__title">' +
+            judul +
+            '</h2>' +
+
+            '<div class="kajian-card__details">' +
+
+              '<div class="kajian-card__detail">' +
+                '<span style="color:#94a3b8;">Lokasi:</span> ' +
+                lokasi +
+              '</div>' +
+
+              '<div class="kajian-card__detail">' +
+                '<span style="color:#94a3b8;">Operator:</span> ' +
+                operator +
+              '</div>' +
+
             '</div>' +
+
             catatanHtml +
+
             actionsHtml +
+
           '</article>'
+
         );
+
       }).join('');
+
     }
+
+
+    /* =====================================
+       COPY LINK
+    ===================================== */
 
     function copyLink(url) {
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function() { showToast('Link rekaman disalin'); });
+
+        navigator.clipboard.writeText(url)
+          .then(function() {
+            showToast('Link rekaman disalin');
+          })
+          .catch(function() {
+            fallbackCopy(url);
+          });
+
       } else {
-        var tmp = document.createElement('textarea');
-        tmp.value = url;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        document.body.removeChild(tmp);
-        showToast('Link rekaman disalin');
+
+        fallbackCopy(url);
+
       }
+
     }
+
+
+    function fallbackCopy(url) {
+
+      var tmp = document.createElement('textarea');
+
+      tmp.value = url;
+
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+
+      document.body.appendChild(tmp);
+
+      tmp.select();
+
+      document.execCommand('copy');
+
+      document.body.removeChild(tmp);
+
+      showToast('Link rekaman disalin');
+
+    }
+
 
     function showToast(msg) {
+
       document.getElementById('toastMessage').textContent = msg;
+
       var toastEl = document.getElementById('liveToast');
-      var toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 1800 });
+
+      var toast = bootstrap.Toast.getOrCreateInstance(
+        toastEl,
+        { delay: 1800 }
+      );
+
       toast.show();
+
     }
 
-    function formatDateTime(val) {
-      if (!val) return '-';
-      var rawStr = String(val).trim();
-      var hariPrefix = extractDayPrefix(rawStr);
-      var s = stripDayPrefix(rawStr);
 
-      var dashDmyMatch = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (dashDmyMatch) {
-        var yearDmy = Number(dashDmyMatch[3]);
-        if (yearDmy < 100) yearDmy += 2000;
-        var d = new Date(yearDmy, Number(dashDmyMatch[2]) - 1, Number(dashDmyMatch[1]));
-        if (!isNaN(d.getTime())) {
-          var tgl = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-          var jam = dashDmyMatch[4] ? ' • ' + String(dashDmyMatch[4]).padStart(2, '0') + ':' + dashDmyMatch[5] : '';
-          return hariPrefix + tgl + jam;
-        }
-      }
-
-      var isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (isoMatch) {
-        var d1 = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
-        if (!isNaN(d1.getTime())) {
-          var tgl1 = d1.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-          var jam1 = isoMatch[4] ? ' • ' + String(isoMatch[4]).padStart(2, '0') + ':' + isoMatch[5] : '';
-          return hariPrefix + tgl1 + jam1;
-        }
-      }
-
-      var slashMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
-      if (slashMatch) {
-        var yearSlash = Number(slashMatch[3]);
-        if (yearSlash < 100) yearSlash += 2000;
-        var d2 = new Date(yearSlash, Number(slashMatch[2]) - 1, Number(slashMatch[1]));
-        if (!isNaN(d2.getTime())) {
-          var tgl2 = d2.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-          var jam2 = slashMatch[4] ? ' • ' + String(slashMatch[4]).padStart(2, '0') + ':' + slashMatch[5] : '';
-          return hariPrefix + tgl2 + jam2;
-        }
-      }
-
-      return rawStr;
-    }
+    /* =====================================
+       URL & HTML SECURITY
+    ===================================== */
 
     function cleanUrl(raw) {
+
       if (!raw) return '';
+
       var s = String(raw).trim();
+
       return /^https?:\/\//i.test(s) ? s : '';
+
     }
 
+
     function esc(str) {
+
       return String(str)
+
         .replace(/&/g, '&amp;')
+
         .replace(/</g, '&lt;')
+
         .replace(/>/g, '&gt;')
+
         .replace(/"/g, '&quot;')
+
         .replace(/'/g, '&#39;');
+
     }
+
   </script>
+
 </body>
 </html>
