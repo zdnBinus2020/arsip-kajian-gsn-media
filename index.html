@@ -72,19 +72,19 @@
 
     .btn-ghost-dark {
       color: #cbd5e1;
-      background-color: rgba(18, 23, 38, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background-color: rgba(18, 23, 38, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.28);
     }
 
     .btn-ghost-dark:hover {
       color: #f8fafc;
-      background-color: rgba(38, 47, 69, 0.9);
+      background-color: rgba(38, 47, 69, 0.92);
     }
 
     .btn-yt4k {
       color: #bfdbfe;
       background-color: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.4);
+      border: 1px solid rgba(96, 165, 250, 0.42);
     }
 
     .btn-yt4k:hover {
@@ -95,7 +95,7 @@
     .btn-live {
       color: #fecdd3;
       background-color: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.4);
+      border: 1px solid rgba(251, 113, 133, 0.42);
     }
 
     .btn-live:hover {
@@ -156,10 +156,10 @@
     }
 
     .glass-panel {
-      background: rgba(24, 30, 46, 0.8);
+      background: rgba(24, 30, 46, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.17);
       border-radius: 1rem;
     }
 
@@ -210,9 +210,9 @@
   <!-- Navbar -->
   <nav class="navbar sticky-top topbar-glass z-2 py-3">
     <div class="container" style="max-width: 720px;">
-      <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+      <div class="d-flex align-items-center justify-content-between gap-3 w-100">
         <div class="min-w-0">
-          <div class="text-uppercase fw-medium" style="font-size: 0.65rem; letter-spacing: 0.18em; color: #93c5fd;">
+          <div class="text-uppercase fw-medium mb-1" style="font-size: 0.65rem; letter-spacing: 0.18em; color: #93c5fd;">
             GSN • Arsip Kajian
           </div>
           <span class="navbar-brand mb-0 font-savate fst-italic fw-bold text-lime fs-4 lh-1 text-wrap">
@@ -222,7 +222,7 @@
         <button
           type="button"
           onclick="fetchKajian()"
-          class="btn btn-outline-lime btn-sm rounded-3 d-inline-flex align-items-center gap-1.5 flex-shrink-0 px-3 py-1.5"
+          class="btn btn-outline-lime btn-sm rounded-3 d-inline-flex align-items-center gap-2 flex-shrink-0 px-3 py-2"
         >
           <svg id="syncIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -237,32 +237,32 @@
   <main class="container position-relative py-4" style="z-index: 10; max-width: 720px;">
 
     <!-- Filter & Search -->
-    <section class="glass-panel p-3 p-sm-4 shadow-lg mb-3">
+    <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4">
       <div class="mb-3">
         <input
           id="keywordInput"
           type="search"
           oninput="filterList()"
           placeholder="Cari judul, lokasi, operator..."
-          class="form-control py-2 px-3"
+          class="form-control py-2.5 px-3"
         />
       </div>
 
       <!-- Filter Jenis Kajian -->
       <div class="d-flex align-items-center gap-2 flex-wrap mb-3" id="jenisChips">
-        <button type="button" data-val="ALL" onclick="selectJenis('ALL')" class="btn btn-sm rounded-pill px-3 py-1 btn-lime chip-btn">
+        <button type="button" data-val="ALL" onclick="selectJenis('ALL')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn">
           Semua Jenis
         </button>
-        <button type="button" data-val="Rutin" onclick="selectJenis('Rutin')" class="btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn">
+        <button type="button" data-val="Rutin" onclick="selectJenis('Rutin')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn">
           Rutin
         </button>
-        <button type="button" data-val="Tematik" onclick="selectJenis('Tematik')" class="btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn">
+        <button type="button" data-val="Tematik" onclick="selectJenis('Tematik')" class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn">
           Tematik
         </button>
       </div>
 
       <!-- Filter Bulan, Status Kajian & Status GDrive -->
-      <div class="row g-2 mb-3">
+      <div class="row g-2.5 mb-3">
         <div class="col-12 col-sm-4">
           <select id="bulanFilter" onchange="filterList()" aria-label="Filter Bulan Kajian" class="form-select py-2">
             <option value="ALL">Semua Bulan</option>
@@ -283,7 +283,7 @@
         </div>
       </div>
 
-      <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="font-size: 0.75rem; color: #94a3b8;">
+      <div class="d-flex align-items-center justify-content-between pt-3 border-top" style="font-size: 0.75rem; color: #94a3b8;">
         <span id="summaryText">Menghubungkan ke database...</span>
         <button type="button" onclick="resetFilters()" class="btn btn-link p-0 text-decoration-none text-lime" style="font-size: 0.75rem;">
           Reset
@@ -304,7 +304,7 @@
     </div>
 
     <!-- Kajian List -->
-    <section id="kajianList" class="d-flex flex-column gap-3 d-none"></section>
+    <section id="kajianList" class="d-flex flex-column gap-3.5 d-none"></section>
 
     <!-- Empty State -->
     <div id="emptyBox" class="glass-panel p-5 text-center d-none">
@@ -470,8 +470,8 @@
       document.querySelectorAll('.chip-btn').forEach(function(btn) {
         var active = btn.getAttribute('data-val') === val;
         btn.className = active
-          ? 'btn btn-sm rounded-pill px-3 py-1 btn-lime chip-btn'
-          : 'btn btn-sm rounded-pill px-3 py-1 btn-ghost-dark chip-btn';
+          ? 'btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn'
+          : 'btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn';
       });
       filterList();
     }
@@ -564,17 +564,17 @@
           : 'background-color: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35);';
 
         var agendaBadge = statusAgenda
-          ? '<span class="badge rounded-pill fw-normal" style="background-color: rgba(51, 65, 85, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.68rem;">' + esc(statusAgenda) + '</span>'
+          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="background-color: rgba(51, 65, 85, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.68rem;">' + esc(statusAgenda) + '</span>'
           : '';
 
         var gdriveBadge = statusGdrive
-          ? '<span class="badge rounded-pill fw-normal" style="' + gdriveBadgeStyle + ' font-size: 0.68rem;">GDrive: ' + esc(statusGdrive) + '</span>'
+          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="' + gdriveBadgeStyle + ' font-size: 0.68rem;">GDrive: ' + esc(statusGdrive) + '</span>'
           : '';
 
         var actionButtons = [];
         if (rekamanUrl) {
           actionButtons.push(
-            '<button type="button" onclick="copyLink(\'' + esc(rekamanUrl) + '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-2.5 py-1.5" style="font-size: 0.75rem;">Salin Link</button>'
+            '<button type="button" onclick="copyLink(\'' + esc(rekamanUrl) + '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Salin Link</button>'
           );
           actionButtons.push(
             '<a href="' + esc(rekamanUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Rekaman GDrive</a>'
@@ -592,26 +592,26 @@
         }
 
         var actionsHtml = actionButtons.length
-          ? '<div class="d-flex flex-wrap justify-content-end gap-1.5 pt-1">' + actionButtons.join('') + '</div>'
-          : '<div class="d-flex justify-content-end pt-1"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
+          ? '<div class="d-flex flex-wrap justify-content-end gap-2 pt-2 mt-1">' + actionButtons.join('') + '</div>'
+          : '<div class="d-flex justify-content-end pt-2 mt-1"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
 
         var catatanHtml = catatan
-          ? '<div class="p-2.5 rounded-3 small text-break" style="background-color: rgba(18, 23, 38, 0.82); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.16); white-space: pre-line; font-size: 0.75rem;">' + esc(catatan) + '</div>'
+          ? '<div class="p-3 rounded-3 small text-break mt-2 mb-1" style="background-color: rgba(18, 23, 38, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.18); white-space: pre-line; font-size: 0.75rem; line-height: 1.55;">' + esc(catatan) + '</div>'
           : '';
 
         return (
-          '<article class="glass-panel p-3 p-sm-4 shadow">' +
-            '<div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">' +
-              '<div class="d-flex align-items-center gap-1.5 flex-wrap">' +
-                '<span class="badge rounded-pill fw-medium" style="' + jenisBadgeStyle + ' font-size: 0.68rem;">' + jenis + '</span>' +
+          '<article class="glass-panel p-4 shadow">' +
+            '<div class="d-flex align-items-center justify-content-between gap-2.5 flex-wrap mb-3">' +
+              '<div class="d-flex align-items-center gap-2 flex-wrap">' +
+                '<span class="badge rounded-pill fw-medium px-2.5 py-1" style="' + jenisBadgeStyle + ' font-size: 0.68rem;">' + jenis + '</span>' +
                 agendaBadge +
                 gdriveBadge +
               '</div>' +
               '<time class="small" style="color: #93c5fd; font-size: 0.72rem;">' + tanggal + '</time>' +
             '</div>' +
-            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2 text-break">' + judul + '</h2>' +
-            '<div class="small mb-2 text-break" style="color: #cbd5e1; font-size: 0.76rem;">' +
-              '<div class="mb-1"><span style="color: #94a3b8;">Lokasi:</span> ' + lokasi + '</div>' +
+            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2.5 text-break">' + judul + '</h2>' +
+            '<div class="small mb-2 text-break" style="color: #cbd5e1; font-size: 0.76rem; line-height: 1.6;">' +
+              '<div class="mb-1.5"><span style="color: #94a3b8;">Lokasi:</span> ' + lokasi + '</div>' +
               '<div><span style="color: #94a3b8;">Operator:</span> ' + operator + '</div>' +
             '</div>' +
             catatanHtml +
