@@ -1,54 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1C2232">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arsip Kajian — Gigih Surya Nugraha</title>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Savate:wght@400..900&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Savate:wght@400..900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 
   <style>
     :root {
-      --navy: #1C2232;
-      --navy-dark: #101420;
-      --lime: #C8F500;
-      --text: #e6ecf8;
-      --muted: #94a3b8;
-      --blue: #93c5fd;
-      --glass: rgba(24, 30, 46, 0.82);
-      --border: rgba(148, 163, 184, 0.17);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      --bs-body-bg: #1C2232;
+      --bs-body-color: #e6ecf8;
+      --bs-font-sans-serif: 'DM Mono', monospace;
+      --bs-border-color: rgba(148, 163, 184, 0.2);
     }
 
     body {
+      background-color: #1C2232;
+      color: #e6ecf8;
+      font-family: 'DM Mono', monospace;
       min-height: 100vh;
-      margin: 0;
       overflow-x: hidden;
       position: relative;
-      background: var(--navy);
-      color: var(--text);
-      font-family: 'DM Mono', monospace;
-      -webkit-font-smoothing: antialiased;
     }
 
-    ::selection {
-      background: var(--lime);
-      color: var(--navy);
+    body::selection {
+      background-color: #C8F500;
+      color: #1C2232;
     }
 
     .font-savate {
@@ -56,7 +37,72 @@
     }
 
     .text-lime {
-      color: var(--lime) !important;
+      color: #C8F500 !important;
+    }
+
+    .bg-lime {
+      background-color: #C8F500 !important;
+      color: #1C2232 !important;
+    }
+
+    .btn-lime {
+      background-color: #C8F500;
+      color: #1C2232;
+      border: 1px solid #C8F500;
+      font-weight: 500;
+    }
+
+    .btn-lime:hover,
+    .btn-lime:focus {
+      background-color: #b5de00;
+      color: #1C2232;
+      border-color: #b5de00;
+    }
+
+    .btn-outline-lime {
+      color: #C8F500;
+      border: 1px solid rgba(200, 245, 0, 0.45);
+      background-color: rgba(200, 245, 0, 0.08);
+    }
+
+    .btn-outline-lime:hover,
+    .btn-outline-lime:focus {
+      color: #C8F500;
+      border-color: rgba(200, 245, 0, 0.7);
+      background-color: rgba(200, 245, 0, 0.18);
+    }
+
+    .btn-ghost-dark {
+      color: #cbd5e1;
+      background-color: rgba(18, 23, 38, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .btn-ghost-dark:hover {
+      color: #f8fafc;
+      background-color: rgba(38, 47, 69, 0.92);
+    }
+
+    .btn-yt4k {
+      color: #bfdbfe;
+      background-color: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+    }
+
+    .btn-yt4k:hover {
+      color: #eff6ff;
+      background-color: rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-live {
+      color: #fecdd3;
+      background-color: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+    }
+
+    .btn-live:hover {
+      color: #fff1f2;
+      background-color: rgba(244, 63, 94, 0.28);
     }
 
     /* Background */
@@ -66,149 +112,132 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 0%, #232d47 0%, var(--navy) 52%, var(--navy-dark) 100%);
+      background: radial-gradient(
+        circle at 50% 0%,
+        #232d47 0%,
+        #1C2232 52%,
+        #101420 100%
+      );
     }
 
-    .ambient-orb {
+    .ambient-orb-1 {
       position: absolute;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      filter: blur(75px);
-      pointer-events: none;
+      top: -12%;
+      left: -18%;
+      width: 65vw;
+      height: 65vw;
+      max-width: 520px;
+      max-height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.34) 0%,
+        rgba(29, 78, 216, 0.08) 55%,
+        transparent 75%
+      );
+      filter: blur(56px);
     }
 
-    .orb-one {
-      top: -180px;
-      left: -180px;
-      background: rgba(37, 99, 235, 0.24);
-    }
-
-    .orb-two {
-      right: -220px;
-      bottom: 5%;
-      background: rgba(59, 130, 246, 0.18);
+    .ambient-orb-2 {
+      position: absolute;
+      bottom: 8%;
+      right: -20%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 560px;
+      max-height: 560px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.22) 0%,
+        rgba(30, 58, 138, 0.1) 55%,
+        transparent 75%
+      );
+      filter: blur(68px);
     }
 
     .film-grain {
       position: fixed;
       inset: 0;
       z-index: 1;
-      opacity: 0.055;
       pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Layout */
-    .page-container {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding-left: 20px;
-      padding-right: 20px;
-      position: relative;
-      z-index: 5;
+    /* Navbar & Logo */
+    .brand-wrapper {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    /* Navbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(28, 34, 50, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 auto;
     }
 
-    .brand-label {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: var(--blue);
-      text-transform: uppercase;
-      margin-bottom: 5px;
+    .brand-copy {
+      min-width: 0;
     }
 
     .brand-title {
+      display: inline-block;
       font-family: 'Savate', sans-serif;
-      font-size: clamp(20px, 4vw, 27px);
-      line-height: 1.1;
-      color: var(--lime);
-      font-weight: 700;
       font-style: italic;
+      font-weight: 700;
+      color: #C8F500;
+      font-size: 1.35rem;
+      line-height: 1.15;
       overflow-wrap: anywhere;
     }
 
-    /* Glass panels */
+    @media (max-width: 576px) {
+      .brand-wrapper {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .topbar-glass .btn {
+        padding-left: .65rem !important;
+        padding-right: .65rem !important;
+      }
+    }
+
+    .topbar-glass {
+      background: rgba(28, 34, 50, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
     .glass-panel {
-      background: var(--glass);
+      background: rgba(24, 30, 46, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.17);
+      border-radius: 1rem;
     }
 
-    /* Buttons */
-    .btn-lime {
-      background: var(--lime);
-      color: var(--navy);
-      border: 1px solid var(--lime);
-      font-weight: 500;
-    }
-
-    .btn-lime:hover {
-      background: #b5de00;
-      color: var(--navy);
-      border-color: #b5de00;
-    }
-
-    .btn-outline-lime {
-      color: var(--lime);
-      border: 1px solid rgba(200, 245, 0, 0.45);
-      background: rgba(200, 245, 0, 0.08);
-    }
-
-    .btn-outline-lime:hover {
-      color: var(--lime);
-      border-color: var(--lime);
-      background: rgba(200, 245, 0, 0.16);
-    }
-
-    .btn-ghost {
-      color: #cbd5e1;
-      background: rgba(18, 23, 38, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-    }
-
-    .btn-ghost:hover {
-      color: white;
-      background: rgba(38, 47, 69, 0.92);
-    }
-
-    .btn-yt {
-      color: #bfdbfe;
-      background: rgba(37, 99, 235, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.42);
-    }
-
-    .btn-live {
-      color: #fecdd3;
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.42);
-    }
-
-    /* Form */
+    /* Input */
     .form-control,
     .form-select {
-      min-width: 0;
-      background: rgba(18, 23, 38, 0.9);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 11px;
-      font-family: 'DM Mono', monospace;
-      font-size: 12px;
-      padding: 11px 13px;
+      background-color: rgba(18, 23, 38, 0.9);
+      color: #e6ecf8;
+      border-color: rgba(148, 163, 184, 0.25);
+      font-size: 0.8rem;
+      border-radius: 0.75rem;
     }
 
     .form-control::placeholder {
@@ -217,204 +246,25 @@
 
     .form-control:focus,
     .form-select:focus {
-      background: #121726;
-      color: white;
-      border-color: var(--lime);
-      box-shadow: 0 0 0 3px rgba(200, 245, 0, 0.14);
+      background-color: #121726;
+      color: #f8fafc;
+      border-color: #C8F500;
+      box-shadow: 0 0 0 0.2rem rgba(200, 245, 0, 0.2);
     }
 
     .form-select option {
-      background: #151b2b;
-      color: var(--text);
+      background-color: #151b2b;
+      color: #e6ecf8;
     }
 
-    /* Chips */
-    .chip-btn {
-      font-size: 11px;
-      padding: 7px 14px;
-      border-radius: 30px;
-    }
-
-    /* Kajian cards */
-    .kajian-card {
-      padding: 22px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .kajian-card:hover {
-      border-color: rgba(200, 245, 0, 0.3);
-      transform: translateY(-2px);
-    }
-
-    .kajian-title {
-      font-family: 'Savate', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      font-style: italic;
-      line-height: 1.25;
-      color: var(--lime);
-      overflow-wrap: anywhere;
-    }
-
-    .meta-text {
-      color: #cbd5e1;
-      font-size: 12px;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .meta-label {
-      color: var(--muted);
-    }
-
-    .badge-custom {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 30px;
-      padding: 5px 10px;
-      font-size: 10px;
-      font-weight: 400;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    .badge-rutin {
-      color: var(--lime);
-      background: rgba(200, 245, 0, 0.12);
-      border: 1px solid rgba(200, 245, 0, 0.35);
-    }
-
-    .badge-tematik {
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-    }
-
-    .badge-status {
-      color: #cbd5e1;
-      background: rgba(51, 65, 85, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .badge-saved {
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-    }
-
-    .badge-unsaved {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-
-    .action-buttons {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .action-buttons .btn {
-      font-size: 11px;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .note-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(18, 23, 38, 0.85);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      font-size: 11px;
-      line-height: 1.7;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
-
-    /* Loading */
-    .spin {
-      animation: spin 0.9s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Footer */
-    .footer {
-      color: #64748b;
-      font-size: 10px;
-      letter-spacing: 0.04em;
-    }
-
-    /* Responsive */
-    @media (max-width: 576px) {
-      .page-container {
-        padding-left: 14px;
-        padding-right: 14px;
+    @keyframes spin360 {
+      to {
+        transform: rotate(360deg);
       }
+    }
 
-      .topbar-inner {
-        padding-top: 13px !important;
-        padding-bottom: 13px !important;
-      }
-
-      .brand-title {
-        max-width: 220px;
-      }
-
-      .kajian-card {
-        padding: 16px;
-      }
-
-      .kajian-title {
-        font-size: 19px;
-      }
-
-      .card-top {
-        align-items: flex-start !important;
-        flex-direction: column;
-      }
-
-      .card-date {
-        font-size: 10px !important;
-      }
-
-      .action-buttons {
-        justify-content: flex-start;
-      }
-
-      .action-buttons .btn {
-        flex: 1 1 auto;
-        text-align: center;
-      }
-
-      .filter-summary {
-        gap: 12px;
-        align-items: flex-start !important;
-      }
-
-      .brand-logo {
-        width: 52px;
-        height: 52px;
-        object-fit: contain;
-        flex-shrink: 0;
-      }
-
-      @media (max-width: 576px) {
-        .brand-logo {
-          width: 42px;
-          height: 42px;
-        }
-
-      .brand-wrapper {
-        gap: 10px !important;
-      }
-}
+    .spin-anim {
+      animation: spin360 0.9s linear infinite;
     }
   </style>
 </head>
@@ -423,34 +273,62 @@
 
   <!-- Background -->
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-one"></div>
-    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
   </div>
+
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- Navbar -->
-  <nav class="topbar">
-    <div class="page-container topbar-inner py-3">
-      <div class="d-flex align-items-center justify-content-between gap-3">
-        <img
-          src="./logo.png"
-          alt="GSN Logo"
-          class="brand-logo"
-        >
-        <div class="min-w-0">
-          
-          <div class="brand-label">GSN • Arsip Kajian</div>
-          <div class="brand-title">Gigih Surya Nugraha</div>
+  <nav class="navbar sticky-top topbar-glass z-2 py-3">
+    <div class="container" style="max-width: 720px;">
+
+      <div class="d-flex align-items-center justify-content-between gap-3 w-100">
+
+        <!-- Brand -->
+        <div class="brand-wrapper">
+          <img
+            src="./logo.png"
+            alt="GSN Logo"
+            class="brand-logo"
+          />
+
+          <div class="brand-copy">
+            <div
+              class="text-uppercase fw-medium mb-1"
+              style="font-size: 0.65rem; letter-spacing: 0.18em; color: #93c5fd;"
+            >
+              GSN • Arsip Kajian
+            </div>
+
+            <div class="brand-title">
+              Gigih Surya Nugraha
+            </div>
+          </div>
         </div>
 
+        <!-- Refresh Button -->
         <button
           type="button"
           onclick="fetchKajian()"
           class="btn btn-outline-lime btn-sm rounded-3 d-inline-flex align-items-center gap-2 flex-shrink-0 px-3 py-2"
         >
-          <svg id="syncIcon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          <svg
+            id="syncIcon"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
           </svg>
+
           <span>Segarkan</span>
         </button>
 
@@ -458,55 +336,92 @@
     </div>
   </nav>
 
-  <!-- Main -->
-  <main class="page-container py-4">
+  <!-- Main Content -->
+  <main
+    class="container position-relative py-4"
+    style="z-index: 10; max-width: 720px;"
+  >
 
-    <!-- Search and Filter -->
+    <!-- Filter & Search -->
     <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4">
 
+      <!-- Search -->
       <div class="mb-3">
         <input
           id="keywordInput"
           type="search"
           oninput="filterList()"
           placeholder="Cari judul, lokasi, operator..."
-          class="form-control"
-          aria-label="Cari arsip kajian"
-        >
+          class="form-control py-2.5 px-3"
+        />
       </div>
 
-      <!-- Jenis -->
-      <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
-        <button type="button" data-val="ALL" onclick="selectJenis('ALL')" class="btn btn-sm btn-lime chip-btn">
+      <!-- Filter Jenis Kajian -->
+      <div
+        class="d-flex align-items-center gap-2 flex-wrap mb-3"
+        id="jenisChips"
+      >
+        <button
+          type="button"
+          data-val="ALL"
+          onclick="selectJenis('ALL')"
+          class="btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn"
+        >
           Semua Jenis
         </button>
 
-        <button type="button" data-val="Rutin" onclick="selectJenis('Rutin')" class="btn btn-sm btn-ghost chip-btn">
+        <button
+          type="button"
+          data-val="Rutin"
+          onclick="selectJenis('Rutin')"
+          class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn"
+        >
           Rutin
         </button>
 
-        <button type="button" data-val="Tematik" onclick="selectJenis('Tematik')" class="btn btn-sm btn-ghost chip-btn">
+        <button
+          type="button"
+          data-val="Tematik"
+          onclick="selectJenis('Tematik')"
+          class="btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn"
+        >
           Tematik
         </button>
       </div>
 
-      <!-- Dropdown Filters -->
-      <div class="row g-2 mb-3">
+      <!-- Filter Bulan, Status Kajian & Status GDrive -->
+      <div class="row g-2.5 mb-3">
 
         <div class="col-12 col-sm-4">
-          <select id="bulanFilter" onchange="filterList()" class="form-select" aria-label="Filter bulan">
+          <select
+            id="bulanFilter"
+            onchange="filterList()"
+            aria-label="Filter Bulan Kajian"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Bulan</option>
           </select>
         </div>
 
         <div class="col-12 col-sm-4">
-          <select id="statusKajianFilter" onchange="filterList()" class="form-select" aria-label="Filter status kajian">
+          <select
+            id="statusKajianFilter"
+            onchange="filterList()"
+            aria-label="Filter Status Kajian"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Status Kajian</option>
+            <option value="Terlaksana">Terlaksana</option>
           </select>
         </div>
 
         <div class="col-12 col-sm-4">
-          <select id="gdriveFilter" onchange="filterList()" class="form-select" aria-label="Filter status Google Drive">
+          <select
+            id="gdriveFilter"
+            onchange="filterList()"
+            aria-label="Filter Status Google Drive"
+            class="form-select py-2"
+          >
             <option value="ALL">Semua Status GDrive</option>
             <option value="Sudah Disimpan">Sudah Disimpan</option>
             <option value="Belum Disimpan">Belum Disimpan</option>
@@ -516,8 +431,11 @@
       </div>
 
       <!-- Summary -->
-      <div class="d-flex align-items-center justify-content-between filter-summary pt-3 border-top gap-2">
-        <span id="summaryText" style="font-size: 11px; color: var(--muted);">
+      <div
+        class="d-flex align-items-center justify-content-between pt-3 border-top"
+        style="font-size: 0.75rem; color: #94a3b8;"
+      >
+        <span id="summaryText">
           Menghubungkan ke database...
         </span>
 
@@ -525,50 +443,81 @@
           type="button"
           onclick="resetFilters()"
           class="btn btn-link p-0 text-decoration-none text-lime"
-          style="font-size: 11px;"
+          style="font-size: 0.75rem;"
         >
-          Reset Filter
+          Reset
         </button>
       </div>
 
     </section>
 
     <!-- Loading -->
-    <div id="loadingBox" class="glass-panel p-4 text-center mb-3">
-      <div class="spinner-border spinner-border-sm me-2" style="color: var(--lime);" role="status"></div>
-      <span class="small" style="color: #cbd5e1;">Memuat arsip kajian...</span>
+    <div
+      id="loadingBox"
+      class="glass-panel p-4 text-center shadow"
+    >
+      <div
+        class="spinner-border spinner-border-sm text-lime me-2"
+        role="status"
+      ></div>
+
+      <span class="small" style="color: #cbd5e1;">
+        Memuat arsip kajian...
+      </span>
     </div>
 
-    <!-- Error -->
-    <div id="errorBox" class="alert alert-danger d-none rounded-4 mb-3" style="background: rgba(127, 29, 29, 0.55); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.3);">
-      <div class="fw-semibold small">Gagal memuat data</div>
-      <div id="errorDetail" class="small mt-2" style="overflow-wrap: anywhere;"></div>
+    <!-- Error Alert -->
+    <div
+      id="errorBox"
+      class="alert alert-danger d-none rounded-4 border-danger-subtle"
+      style="background-color: rgba(127, 29, 29, 0.55); color: #fecaca;"
+    >
+      <div class="fw-semibold small">
+        Gagal memuat data
+      </div>
+
+      <div id="errorDetail" class="small mt-1"></div>
     </div>
 
     <!-- Kajian List -->
-    <section id="kajianList" class="d-flex flex-column gap-3 d-none"></section>
+    <section
+      id="kajianList"
+      class="d-flex flex-column gap-3.5 d-none"
+    ></section>
 
     <!-- Empty State -->
-    <div id="emptyBox" class="glass-panel p-5 text-center d-none">
-      <div class="fw-medium small">Data kajian tidak ditemukan</div>
-      <div class="small mt-2" style="color: var(--muted);">
+    <div
+      id="emptyBox"
+      class="glass-panel p-5 text-center d-none"
+    >
+      <div class="fw-medium small" style="color: #e2e8f0;">
+        Data kajian tidak ditemukan
+      </div>
+
+      <div class="small mt-1" style="color: #94a3b8;">
         Coba kata kunci lain atau ubah filter yang dipilih.
       </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer text-center py-5">
-      <div class="text-lime mb-2">GSN MEDIA</div>
-      <div>Digital Archive • Gigih Surya Nugraha</div>
-    </footer>
-
   </main>
 
   <!-- Toast -->
-  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1080;">
-    <div id="liveToast" class="toast align-items-center border-0 rounded-pill px-3 py-1 shadow" role="alert" aria-live="polite" aria-atomic="true" style="background: var(--lime); color: var(--navy);">
+  <div
+    class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
+    style="z-index: 1080;"
+  >
+    <div
+      id="liveToast"
+      class="toast align-items-center border-0 rounded-pill px-3 py-1 bg-lime shadow"
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
       <div class="d-flex">
-        <div id="toastMessage" class="toast-body small fw-medium py-1">
+        <div
+          id="toastMessage"
+          class="toast-body small fw-medium py-1"
+        >
           Link disalin
         </div>
       </div>
@@ -578,9 +527,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // =====================================================
-    // API CONFIGURATION
-    // =====================================================
+    /* =========================================
+       API CONFIGURATION
+    ========================================= */
 
     var API_URL = 'https://script.google.com/macros/s/AKfycbw96JFIWMsdebeGVJiTTdfheJFcZuNtSBa82szhfY2aX__MzNreq3ZeLuq72p6AcUgH/exec?format=json';
 
@@ -590,9 +539,9 @@
     window.addEventListener('DOMContentLoaded', fetchKajian);
 
 
-    // =====================================================
-    // FETCH DATA
-    // =====================================================
+    /* =========================================
+       FETCH DATA
+    ========================================= */
 
     function fetchKajian() {
       var loadingBox = document.getElementById('loadingBox');
@@ -608,25 +557,29 @@
       emptyBox.classList.add('d-none');
 
       summaryText.textContent = 'Memuat data...';
-
-      if (syncIcon) syncIcon.classList.add('spin');
+      syncIcon.classList.add('spin-anim');
 
       fetch(API_URL, { cache: 'no-store' })
-        .then(function(response) {
-          if (!response.ok) {
-            throw new Error('HTTP Error: ' + response.status);
+        .then(function(res) {
+          if (!res.ok) {
+            throw new Error(
+              'Gagal terhubung ke endpoint (' + res.status + ')'
+            );
           }
 
-          return response.json();
+          return res.json();
         })
+
         .then(function(payload) {
+          syncIcon.classList.remove('spin-anim');
+
           var rows = Array.isArray(payload)
             ? payload
-            : (payload && Array.isArray(payload.data) ? payload.data : []);
-
-          if (payload && payload.status === 'error') {
-            throw new Error(payload.message || 'API mengembalikan error.');
-          }
+            : (
+                payload && Array.isArray(payload.data)
+                  ? payload.data
+                  : []
+              );
 
           dataset = rows;
 
@@ -637,236 +590,215 @@
 
           filterList();
         })
-        .catch(function(error) {
+
+        .catch(function(err) {
+          syncIcon.classList.remove('spin-anim');
+
           loadingBox.classList.add('d-none');
           errorBox.classList.remove('d-none');
 
           document.getElementById('errorDetail').textContent =
-            error.message || 'Pastikan URL Apps Script dan izin akses Web App sudah benar.';
+            (err && err.message) ||
+            'Pastikan URL Apps Script valid dan akses Web App diatur ke Anyone.';
 
-          summaryText.textContent = 'Gagal memuat data';
-          console.error('API Error:', error);
-        })
-        .finally(function() {
-          if (syncIcon) syncIcon.classList.remove('spin');
+          summaryText.textContent = '0 data';
         });
     }
 
 
-    // =====================================================
-    // DATE HELPERS
-    // =====================================================
+    /* =========================================
+       DATE HELPERS
+    ========================================= */
 
-    function stripDayPrefix(value) {
-      return String(value || '')
+    function stripDayPrefix(val) {
+      return String(val || '')
         .trim()
         .replace(/^[A-Za-zÀ-ÿ]+,\s*/, '');
     }
 
-    function extractDayPrefix(value) {
-      var match = String(value || '')
+    function extractDayPrefix(val) {
+      var m = String(val || '')
         .trim()
         .match(/^([A-Za-zÀ-ÿ]+),\s*/);
 
-      return match ? match[1] + ', ' : '';
+      return m ? m[1] + ', ' : '';
     }
 
-    function extractYearMonth(value) {
-      if (!value) return '';
+    function extractYearMonth(val) {
+      if (!val) return '';
 
-      var str = stripDayPrefix(value);
+      var s = stripDayPrefix(val);
 
-      // DD-MM-YYYY
-      var dashMatch = str.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})/);
+      var dashDmyMatch = s.match(
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})/
+      );
 
-      if (dashMatch) {
-        var year = Number(dashMatch[3]);
-        if (year < 100) year += 2000;
+      if (dashDmyMatch) {
+        var yearDmy = Number(dashDmyMatch[3]);
 
-        return year + '-' + String(dashMatch[2]).padStart(2, '0');
+        if (yearDmy < 100) {
+          yearDmy += 2000;
+        }
+
+        return yearDmy + '-' +
+          String(dashDmyMatch[2]).padStart(2, '0');
       }
 
-      // YYYY-MM-DD
-      var isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      var isoMatch = s.match(
+        /^(\d{4})-(\d{1,2})-(\d{1,2})/
+      );
 
       if (isoMatch) {
-        return isoMatch[1] + '-' + String(isoMatch[2]).padStart(2, '0');
+        return isoMatch[1] + '-' +
+          String(isoMatch[2]).padStart(2, '0');
       }
 
-      // DD/MM/YYYY
-      var slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      var slashMatch = s.match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/
+      );
 
       if (slashMatch) {
         var yearSlash = Number(slashMatch[3]);
-        if (yearSlash < 100) yearSlash += 2000;
 
-        return yearSlash + '-' + String(slashMatch[2]).padStart(2, '0');
+        if (yearSlash < 100) {
+          yearSlash += 2000;
+        }
+
+        return yearSlash + '-' +
+          String(slashMatch[2]).padStart(2, '0');
       }
 
       return '';
     }
 
-    function formatDateTime(value) {
-      if (!value) return '-';
+    function formatMonthLabel(ym) {
+      var parts = String(ym).split('-');
 
-      var raw = String(value).trim();
-      var prefix = extractDayPrefix(raw);
-      var str = stripDayPrefix(raw);
-
-      var patterns = [
-        /^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/,
-        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
-      ];
-
-      for (var i = 0; i < patterns.length; i++) {
-        var match = str.match(patterns[i]);
-
-        if (match) {
-          var year = Number(match[3]);
-          if (year < 100) year += 2000;
-
-          var date = new Date(
-            year,
-            Number(match[2]) - 1,
-            Number(match[1])
-          );
-
-          if (!isNaN(date.getTime())) {
-            var formatted = date.toLocaleDateString('id-ID', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric'
-            });
-
-            var time = match[4]
-              ? ' • ' + String(match[4]).padStart(2, '0') + ':' + match[5]
-              : '';
-
-            return prefix + formatted + time;
-          }
-        }
+      if (parts.length !== 2) {
+        return ym;
       }
 
-      var iso = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/);
-
-      if (iso) {
-        var dateIso = new Date(
-          Number(iso[1]),
-          Number(iso[2]) - 1,
-          Number(iso[3])
-        );
-
-        if (!isNaN(dateIso.getTime())) {
-          var formattedIso = dateIso.toLocaleDateString('id-ID', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric'
-          });
-
-          var timeIso = iso[4]
-            ? ' • ' + String(iso[4]).padStart(2, '0') + ':' + iso[5]
-            : '';
-
-          return prefix + formattedIso + timeIso;
-        }
-      }
-
-      return raw;
-    }
-
-
-    // =====================================================
-    // FILTER OPTIONS
-    // =====================================================
-
-    function formatMonthLabel(value) {
-      var parts = String(value).split('-');
-
-      if (parts.length !== 2) return value;
-
-      var date = new Date(
+      var d = new Date(
         Number(parts[0]),
         Number(parts[1]) - 1,
         1
       );
 
-      return date.toLocaleDateString('id-ID', {
+      if (isNaN(d.getTime())) {
+        return ym;
+      }
+
+      return d.toLocaleDateString('id-ID', {
         month: 'long',
         year: 'numeric'
       });
     }
 
+
+    /* =========================================
+       FILTER OPTIONS
+    ========================================= */
+
     function populateBulanOptions(rows) {
-      var select = document.getElementById('bulanFilter');
-      var current = select.value;
-      var months = new Set();
+      var selectEl = document.getElementById('bulanFilter');
+      var currentVal = selectEl.value;
+      var monthSet = new Set();
 
-      rows.forEach(function(row) {
-        var ym = extractYearMonth(row.tanggal);
-        if (ym) months.add(ym);
+      rows.forEach(function(r) {
+        var ym = extractYearMonth(r.tanggal);
+
+        if (ym) {
+          monthSet.add(ym);
+        }
       });
 
-      var sorted = Array.from(months).sort(function(a, b) {
-        return a < b ? 1 : -1;
+      var sortedMonths = Array.from(monthSet).sort(
+        function(a, b) {
+          return a < b ? 1 : (a > b ? -1 : 0);
+        }
+      );
+
+      var options = [
+        '<option value="ALL">Semua Bulan</option>'
+      ];
+
+      sortedMonths.forEach(function(ym) {
+        options.push(
+          '<option value="' + esc(ym) + '">' +
+          esc(formatMonthLabel(ym)) +
+          '</option>'
+        );
       });
 
-      var html = '<option value="ALL">Semua Bulan</option>';
+      selectEl.innerHTML = options.join('');
 
-      sorted.forEach(function(month) {
-        html += '<option value="' + esc(month) + '">' +
-          esc(formatMonthLabel(month)) +
-          '</option>';
-      });
+      var exists = Array.from(selectEl.options).some(
+        function(opt) {
+          return opt.value === currentVal;
+        }
+      );
 
-      select.innerHTML = html;
-
-      select.value = Array.from(select.options).some(function(option) {
-        return option.value === current;
-      }) ? current : 'ALL';
+      selectEl.value = exists ? currentVal : 'ALL';
     }
+
 
     function populateStatusOptions(rows) {
-      var select = document.getElementById('statusKajianFilter');
-      var current = select.value;
-      var statuses = new Set();
+      var selectEl = document.getElementById('statusKajianFilter');
+      var currentVal = selectEl.value;
+      var seen = new Set(['Terlaksana']);
 
-      rows.forEach(function(row) {
-        var status = String(row.status || '').trim();
-        if (status) statuses.add(status);
+      rows.forEach(function(r) {
+        var st = String(r.status || '').trim();
+
+        if (st) {
+          seen.add(st);
+        }
       });
 
-      var html = '<option value="ALL">Semua Status Kajian</option>';
+      var options = [
+        '<option value="ALL">Semua Status Kajian</option>'
+      ];
 
-      Array.from(statuses).sort().forEach(function(status) {
-        html += '<option value="' + esc(status) + '">' +
-          esc(status) +
-          '</option>';
+      Array.from(seen).forEach(function(st) {
+        options.push(
+          '<option value="' + esc(st) + '">' +
+          esc(st) +
+          '</option>'
+        );
       });
 
-      select.innerHTML = html;
+      selectEl.innerHTML = options.join('');
 
-      select.value = Array.from(select.options).some(function(option) {
-        return option.value === current;
-      }) ? current : 'ALL';
+      var exists = Array.from(selectEl.options).some(
+        function(opt) {
+          return opt.value === currentVal;
+        }
+      );
+
+      selectEl.value = exists ? currentVal : 'ALL';
     }
 
 
-    // =====================================================
-    // FILTER ACTIONS
-    // =====================================================
+    /* =========================================
+       FILTER INTERACTIONS
+    ========================================= */
 
-    function selectJenis(value) {
-      selectedJenis = value;
+    function selectJenis(val) {
+      selectedJenis = val;
 
-      document.querySelectorAll('.chip-btn').forEach(function(button) {
-        var active = button.getAttribute('data-val') === value;
+      document.querySelectorAll('.chip-btn').forEach(
+        function(btn) {
+          var active = btn.getAttribute('data-val') === val;
 
-        button.classList.toggle('btn-lime', active);
-        button.classList.toggle('btn-ghost', !active);
-      });
+          btn.className = active
+            ? 'btn btn-sm rounded-pill px-3 py-1.5 btn-lime chip-btn'
+            : 'btn btn-sm rounded-pill px-3 py-1.5 btn-ghost-dark chip-btn';
+        }
+      );
 
       filterList();
     }
+
 
     function resetFilters() {
       document.getElementById('keywordInput').value = '';
@@ -877,36 +809,39 @@
       selectJenis('ALL');
     }
 
-    function filterList() {
-      var keyword = document.getElementById('keywordInput')
-        .value.trim().toLowerCase();
 
-      var monthFilter = document.getElementById('bulanFilter').value;
-      var statusFilter = document.getElementById('statusKajianFilter').value;
-      var gdriveFilter = document.getElementById('gdriveFilter').value;
+    function filterList() {
+      var q = (
+        document.getElementById('keywordInput').value || ''
+      ).trim().toLowerCase();
+
+      var bulanVal = document.getElementById('bulanFilter').value;
+      var statusKajianVal = document.getElementById('statusKajianFilter').value;
+      var gdriveVal = document.getElementById('gdriveFilter').value;
 
       var filtered = dataset.filter(function(row) {
         var jenis = String(row.jenis || '').trim();
-        var month = extractYearMonth(row.tanggal);
-        var status = String(row.status || '').trim();
-        var gdrive = String(row.status_gdrive || '').trim();
+        var ym = extractYearMonth(row.tanggal);
+
+        var statusKajian = String(row.status || '').trim();
+        var statusGdrive = String(row.status_gdrive || '').trim();
 
         var matchJenis =
           selectedJenis === 'ALL' ||
           jenis.toLowerCase() === selectedJenis.toLowerCase();
 
-        var matchMonth =
-          monthFilter === 'ALL' || month === monthFilter;
+        var matchBulan =
+          bulanVal === 'ALL' || ym === bulanVal;
 
-        var matchStatus =
-          statusFilter === 'ALL' ||
-          status.toLowerCase() === statusFilter.toLowerCase();
+        var matchStatusKajian =
+          statusKajianVal === 'ALL' ||
+          statusKajian.toLowerCase() === statusKajianVal.toLowerCase();
 
         var matchGdrive =
-          gdriveFilter === 'ALL' ||
-          gdrive.toLowerCase() === gdriveFilter.toLowerCase();
+          gdriveVal === 'ALL' ||
+          statusGdrive.toLowerCase() === gdriveVal.toLowerCase();
 
-        var searchable = [
+        var textBlob = [
           row.judul,
           row.lokasi,
           row.operator,
@@ -915,241 +850,367 @@
           row.catatan,
           row.jenis,
           row.status_gdrive
-        ].map(function(value) {
-          return String(value || '').toLowerCase();
-        }).join(' ');
+        ]
+          .map(function(x) {
+            return String(x || '').toLowerCase();
+          })
+          .join(' ');
 
         var matchKeyword =
-          !keyword || searchable.includes(keyword);
+          !q || textBlob.indexOf(q) !== -1;
 
-        return matchJenis &&
-          matchMonth &&
-          matchStatus &&
+        return (
+          matchJenis &&
+          matchBulan &&
+          matchStatusKajian &&
           matchGdrive &&
-          matchKeyword;
+          matchKeyword
+        );
       });
 
       renderList(filtered);
     }
 
 
-    // =====================================================
-    // RENDER KAJIAN
-    // =====================================================
+    /* =========================================
+       RENDER KAJIAN CARDS
+    ========================================= */
 
     function renderList(items) {
-      var list = document.getElementById('kajianList');
-      var empty = document.getElementById('emptyBox');
-      var summary = document.getElementById('summaryText');
+      var kajianList = document.getElementById('kajianList');
+      var emptyBox = document.getElementById('emptyBox');
+      var summaryText = document.getElementById('summaryText');
 
-      summary.textContent =
+      summaryText.textContent =
         items.length + ' dari ' + dataset.length + ' kajian';
 
       if (!items.length) {
-        list.classList.add('d-none');
-        list.innerHTML = '';
-        empty.classList.remove('d-none');
+        kajianList.classList.add('d-none');
+        kajianList.innerHTML = '';
+
+        emptyBox.classList.remove('d-none');
         return;
       }
 
-      empty.classList.add('d-none');
-      list.classList.remove('d-none');
+      emptyBox.classList.add('d-none');
+      kajianList.classList.remove('d-none');
 
-      list.innerHTML = items.map(function(row) {
-        var title = esc(row.judul || 'Tanpa Judul');
-        var date = esc(formatDateTime(row.tanggal));
-        var type = String(row.jenis || 'Umum').trim();
-        var location = esc(row.lokasi || '-');
+      kajianList.innerHTML = items.map(function(row) {
+        var judul = esc(row.judul || 'Tanpa Judul');
+        var tanggal = esc(formatDateTime(row.tanggal));
+
+        var jenisRaw = String(row.jenis || 'Umum').trim();
+        var jenis = esc(jenisRaw);
+
+        var lokasi = esc(row.lokasi || '-');
         var operator = esc(row.operator || '-');
-        var status = String(row.status || '').trim();
-        var gdrive = String(row.status_gdrive || '').trim();
-        var note = String(row.catatan || '').trim();
 
-        var recordingUrl = cleanUrl(row.link_rekaman);
-        var ytUrl = cleanUrl(row.link_rekaman_yt_4k);
+        var statusAgenda = String(row.status || '').trim();
+        var statusGdrive = String(row.status_gdrive || '').trim();
+        var catatan = String(row.catatan || '').trim();
+
+        var rekamanUrl = cleanUrl(row.link_rekaman);
+        var yt4kUrl = cleanUrl(row.link_rekaman_yt_4k);
         var liveUrl = cleanUrl(row.link_livestreaming);
 
-        var typeBadge = type.toLowerCase() === 'tematik'
-          ? 'badge-tematik'
-          : 'badge-rutin';
+        var isTematik =
+          jenisRaw.toLowerCase() === 'tematik';
 
-        var gdriveBadge = '';
+        var jenisBadgeStyle = isTematik
+          ? 'background-color: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35);'
+          : 'background-color: rgba(200, 245, 0, 0.16); color: #C8F500; border: 1px solid rgba(200, 245, 0, 0.35);';
 
-        if (gdrive) {
-          var saved = gdrive.toLowerCase().includes('sudah');
+        var isSaved =
+          statusGdrive.toLowerCase().indexOf('sudah') !== -1;
 
-          gdriveBadge =
-            '<span class="badge-custom ' +
-            (saved ? 'badge-saved' : 'badge-unsaved') +
-            '">GDrive: ' + esc(gdrive) + '</span>';
-        }
+        var gdriveBadgeStyle = isSaved
+          ? 'background-color: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);'
+          : 'background-color: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35);';
 
-        var statusBadge = status
-          ? '<span class="badge-custom badge-status">' +
-              esc(status) +
+        var agendaBadge = statusAgenda
+          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="background-color: rgba(51, 65, 85, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.68rem;">' +
+              esc(statusAgenda) +
             '</span>'
           : '';
 
-        var actions = [];
+        var gdriveBadge = statusGdrive
+          ? '<span class="badge rounded-pill fw-normal px-2.5 py-1" style="' +
+              gdriveBadgeStyle +
+              ' font-size: 0.68rem;">GDrive: ' +
+              esc(statusGdrive) +
+            '</span>'
+          : '';
 
-        if (recordingUrl) {
-          actions.push(
+        var actionButtons = [];
+
+        if (rekamanUrl) {
+          actionButtons.push(
             '<button type="button" onclick="copyLink(\'' +
-            escapeJsString(recordingUrl) +
-            '\')" class="btn btn-sm btn-ghost rounded-3">Salin Link</button>'
+            esc(rekamanUrl) +
+            '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Salin Link</button>'
           );
 
-          actions.push(
-            '<a href="' + esc(recordingUrl) +
-            '" target="_blank" rel="noopener noreferrer" ' +
-            'class="btn btn-sm btn-lime rounded-3">Rekaman GDrive</a>'
+          actionButtons.push(
+            '<a href="' +
+            esc(rekamanUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Rekaman GDrive</a>'
           );
         }
 
-        if (ytUrl) {
-          actions.push(
-            '<a href="' + esc(ytUrl) +
-            '" target="_blank" rel="noopener noreferrer" ' +
-            'class="btn btn-sm btn-yt rounded-3">YT 4K</a>'
+        if (yt4kUrl) {
+          actionButtons.push(
+            '<a href="' +
+            esc(yt4kUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt4k rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">YT 4K</a>'
           );
         }
 
         if (liveUrl) {
-          actions.push(
-            '<a href="' + esc(liveUrl) +
-            '" target="_blank" rel="noopener noreferrer" ' +
-            'class="btn btn-sm btn-live rounded-3">Livestream</a>'
+          actionButtons.push(
+            '<a href="' +
+            esc(liveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-live rounded-3 px-3 py-1.5" style="font-size: 0.75rem;">Livestream</a>'
           );
         }
 
-        var actionHtml = actions.length
-          ? '<div class="action-buttons">' + actions.join('') + '</div>'
-          : '<div class="action-buttons"><span class="badge-custom badge-status">Belum Ada Link</span></div>';
+        var actionsHtml = actionButtons.length
+          ? '<div class="d-flex flex-wrap justify-content-end gap-2 pt-2 mt-1">' +
+              actionButtons.join('') +
+            '</div>'
+          : '<div class="d-flex justify-content-end pt-2 mt-1"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
 
-        var noteHtml = note
-          ? '<div class="note-box">' + esc(note) + '</div>'
+        var catatanHtml = catatan
+          ? '<div class="p-3 rounded-3 small text-break mt-2 mb-1" style="background-color: rgba(18, 23, 38, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.18); white-space: pre-line; font-size: 0.75rem; line-height: 1.55;">' +
+              esc(catatan) +
+            '</div>'
           : '';
 
-        return `
-          <article class="glass-panel kajian-card shadow">
+        return (
+          '<article class="glass-panel p-4 shadow">' +
 
-            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap card-top mb-3">
+            '<div class="d-flex align-items-center justify-content-between gap-2.5 flex-wrap mb-3">' +
 
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span class="badge-custom ${typeBadge}">
-                  ${esc(type)}
-                </span>
+              '<div class="d-flex align-items-center gap-2 flex-wrap">' +
+                '<span class="badge rounded-pill fw-medium px-2.5 py-1" style="' +
+                  jenisBadgeStyle +
+                  ' font-size: 0.68rem;">' +
+                  jenis +
+                '</span>' +
 
-                ${statusBadge}
-                ${gdriveBadge}
-              </div>
+                agendaBadge +
+                gdriveBadge +
+              '</div>' +
 
-              <time class="card-date" style="color: var(--blue); font-size: 11px;">
-                ${date}
-              </time>
+              '<time class="small" style="color: #93c5fd; font-size: 0.72rem;">' +
+                tanggal +
+              '</time>' +
 
-            </div>
+            '</div>' +
 
-            <h2 class="kajian-title mb-3">
-              ${title}
-            </h2>
+            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2.5 text-break">' +
+              judul +
+            '</h2>' +
 
-            <div class="meta-text">
-              <div class="mb-1">
-                <span class="meta-label">Lokasi:</span>
-                ${location}
-              </div>
+            '<div class="small mb-2 text-break" style="color: #cbd5e1; font-size: 0.76rem; line-height: 1.6;">' +
 
-              <div>
-                <span class="meta-label">Operator:</span>
-                ${operator}
-              </div>
-            </div>
+              '<div class="mb-1.5">' +
+                '<span style="color: #94a3b8;">Lokasi:</span> ' +
+                lokasi +
+              '</div>' +
 
-            ${noteHtml}
+              '<div>' +
+                '<span style="color: #94a3b8;">Operator:</span> ' +
+                operator +
+              '</div>' +
 
-            ${actionHtml}
+            '</div>' +
 
-          </article>
-        `;
+            catatanHtml +
+            actionsHtml +
+
+          '</article>'
+        );
       }).join('');
     }
 
 
-    // =====================================================
-    // UTILITIES
-    // =====================================================
+    /* =========================================
+       COPY LINK & TOAST
+    ========================================= */
 
-    function cleanUrl(value) {
-      if (!value) return '';
+    function copyLink(url) {
+      if (
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+      ) {
+        navigator.clipboard.writeText(url)
+          .then(function() {
+            showToast('Link rekaman disalin');
+          });
+      } else {
+        var tmp = document.createElement('textarea');
 
-      var url = String(value).trim();
+        tmp.value = url;
+        document.body.appendChild(tmp);
 
-      return /^https?:\/\//i.test(url) ? url : '';
+        tmp.select();
+        document.execCommand('copy');
+
+        document.body.removeChild(tmp);
+
+        showToast('Link rekaman disalin');
+      }
     }
 
-    function esc(value) {
-      return String(value)
+
+    function showToast(msg) {
+      document.getElementById('toastMessage').textContent = msg;
+
+      var toastEl = document.getElementById('liveToast');
+
+      var toast = bootstrap.Toast.getOrCreateInstance(
+        toastEl,
+        { delay: 1800 }
+      );
+
+      toast.show();
+    }
+
+
+    /* =========================================
+       DATE FORMATTING
+    ========================================= */
+
+    function formatDateTime(val) {
+      if (!val) return '-';
+
+      var rawStr = String(val).trim();
+      var hariPrefix = extractDayPrefix(rawStr);
+      var s = stripDayPrefix(rawStr);
+
+      var dashDmyMatch = s.match(
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
+      );
+
+      if (dashDmyMatch) {
+        var yearDmy = Number(dashDmyMatch[3]);
+
+        if (yearDmy < 100) {
+          yearDmy += 2000;
+        }
+
+        var d = new Date(
+          yearDmy,
+          Number(dashDmyMatch[2]) - 1,
+          Number(dashDmyMatch[1])
+        );
+
+        if (!isNaN(d.getTime())) {
+          var tgl = d.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          var jam = dashDmyMatch[4]
+            ? ' • ' +
+              String(dashDmyMatch[4]).padStart(2, '0') +
+              ':' +
+              dashDmyMatch[5]
+            : '';
+
+          return hariPrefix + tgl + jam;
+        }
+      }
+
+      var isoMatch = s.match(
+        /^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/
+      );
+
+      if (isoMatch) {
+        var d1 = new Date(
+          Number(isoMatch[1]),
+          Number(isoMatch[2]) - 1,
+          Number(isoMatch[3])
+        );
+
+        if (!isNaN(d1.getTime())) {
+          var tgl1 = d1.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          var jam1 = isoMatch[4]
+            ? ' • ' +
+              String(isoMatch[4]).padStart(2, '0') +
+              ':' +
+              isoMatch[5]
+            : '';
+
+          return hariPrefix + tgl1 + jam1;
+        }
+      }
+
+      var slashMatch = s.match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
+      );
+
+      if (slashMatch) {
+        var yearSlash = Number(slashMatch[3]);
+
+        if (yearSlash < 100) {
+          yearSlash += 2000;
+        }
+
+        var d2 = new Date(
+          yearSlash,
+          Number(slashMatch[2]) - 1,
+          Number(slashMatch[1])
+        );
+
+        if (!isNaN(d2.getTime())) {
+          var tgl2 = d2.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          var jam2 = slashMatch[4]
+            ? ' • ' +
+              String(slashMatch[4]).padStart(2, '0') +
+              ':' +
+              slashMatch[5]
+            : '';
+
+          return hariPrefix + tgl2 + jam2;
+        }
+      }
+
+      return rawStr;
+    }
+
+
+    /* =========================================
+       URL & HTML HELPERS
+    ========================================= */
+
+    function cleanUrl(raw) {
+      if (!raw) return '';
+
+      var s = String(raw).trim();
+
+      return /^https?:\/\//i.test(s) ? s : '';
+    }
+
+
+    function esc(str) {
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function escapeJsString(value) {
-      return String(value)
-        .replace(/\\/g, '\\\\')
-        .replace(/'/g, "\\'")
-        .replace(/\r/g, '')
-        .replace(/\n/g, '');
-    }
-
-    function copyLink(url) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url)
-          .then(function() {
-            showToast('Link rekaman disalin');
-          })
-          .catch(function() {
-            fallbackCopy(url);
-          });
-      } else {
-        fallbackCopy(url);
-      }
-    }
-
-    function fallbackCopy(url) {
-      var textarea = document.createElement('textarea');
-
-      textarea.value = url;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      try {
-        document.execCommand('copy');
-        showToast('Link rekaman disalin');
-      } catch (error) {
-        showToast('Gagal menyalin link');
-      }
-
-      document.body.removeChild(textarea);
-    }
-
-    function showToast(message) {
-      document.getElementById('toastMessage').textContent = message;
-
-      var toastElement = document.getElementById('liveToast');
-
-      var toast = bootstrap.Toast.getOrCreateInstance(
-        toastElement,
-        { delay: 1800 }
-      );
-
-      toast.show();
     }
 
   </script>
