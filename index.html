@@ -196,6 +196,129 @@
     .spin-anim {
       animation: spin360 0.9s linear infinite;
     }
+
+
+    /* Responsive layout: prevent card content and controls from colliding */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { min-width: 320px; }
+    .container { width: min(100% - 2rem, 720px); }
+    main.container { padding-left: 0; padding-right: 0; }
+    .glass-panel { min-width: 0; }
+    #kajianList { min-width: 0; }
+    .kajian-card { min-width: 0; overflow: hidden; }
+    .kajian-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .75rem 1rem;
+      min-width: 0;
+    }
+    .kajian-card__badges {
+      display: flex;
+      flex: 1 1 280px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem;
+      min-width: 0;
+    }
+    .kajian-card__date {
+      flex: 0 1 auto;
+      max-width: 100%;
+      text-align: right;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .kajian-card__title {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .kajian-card__details {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .35rem;
+      min-width: 0;
+    }
+    .kajian-card__detail {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.65;
+    }
+    .kajian-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: stretch;
+      gap: .5rem;
+      min-width: 0;
+      padding-top: .85rem;
+      margin-top: .25rem;
+    }
+    .kajian-card__actions .btn {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+      min-height: 38px;
+    }
+    .kajian-card__actions .btn:focus-visible,
+    .chip-btn:focus-visible {
+      outline: 2px solid #C8F500;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 575.98px) {
+      .container { width: min(100% - 1.25rem, 720px); }
+      nav.navbar { padding-top: .8rem !important; padding-bottom: .8rem !important; }
+      nav .navbar-brand { display: block; font-size: 1.2rem !important; line-height: 1.15 !important; }
+      nav .text-uppercase { font-size: .58rem !important; }
+      nav .btn { padding: .45rem .65rem !important; font-size: .72rem; }
+      main.container { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
+      #kajianList { gap: .85rem !important; }
+      .kajian-card { padding: 1rem !important; border-radius: .9rem; }
+      .kajian-card__top {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: .6rem;
+        margin-bottom: .8rem !important;
+      }
+      .kajian-card__badges { flex: 0 1 auto; gap: .35rem; }
+      .kajian-card__date {
+        text-align: left;
+        font-size: .7rem !important;
+        color: #a9c8f4 !important;
+      }
+      .kajian-card__title {
+        font-size: 1.18rem !important;
+        line-height: 1.25 !important;
+        margin-bottom: .65rem !important;
+      }
+      .kajian-card__details { font-size: .74rem !important; }
+      .kajian-card__actions { justify-content: stretch; gap: .45rem; }
+      .kajian-card__actions .btn {
+        flex: 1 1 calc(50% - .45rem);
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: .55rem .5rem !important;
+        font-size: .7rem !important;
+      }
+      .kajian-card__actions .btn:only-child { flex-basis: 100%; }
+      #summaryText { line-height: 1.5; }
+      #jenisChips .btn { min-height: 36px; }
+      #emptyBox { padding: 2rem 1rem !important; }
+    }
+
+    @media (max-width: 360px) {
+      nav .d-flex { gap: .5rem !important; }
+      nav .navbar-brand { font-size: 1.05rem !important; }
+      nav .btn span { display: none; }
+      .kajian-card__actions .btn { flex-basis: 100%; }
+    }
+
   </style>
 </head>
 <body>
@@ -592,27 +715,27 @@
         }
 
         var actionsHtml = actionButtons.length
-          ? '<div class="d-flex flex-wrap justify-content-end gap-2 pt-2 mt-1">' + actionButtons.join('') + '</div>'
-          : '<div class="d-flex justify-content-end pt-2 mt-1"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
+          ? '<div class="kajian-card__actions">' + actionButtons.join('') + '</div>'
+          : '<div class="kajian-card__actions"><span class="badge rounded-3 fw-normal px-3 py-2" style="background-color: rgba(30, 41, 59, 0.75); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.75rem;">Belum Ada Link</span></div>';
 
         var catatanHtml = catatan
           ? '<div class="p-3 rounded-3 small text-break mt-2 mb-1" style="background-color: rgba(18, 23, 38, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.18); white-space: pre-line; font-size: 0.75rem; line-height: 1.55;">' + esc(catatan) + '</div>'
           : '';
 
         return (
-          '<article class="glass-panel p-4 shadow">' +
-            '<div class="d-flex align-items-center justify-content-between gap-2.5 flex-wrap mb-3">' +
-              '<div class="d-flex align-items-center gap-2 flex-wrap">' +
+          '<article class="glass-panel kajian-card p-4 shadow">' +
+            '<div class="kajian-card__top mb-3">' +
+              '<div class="kajian-card__badges">' +
                 '<span class="badge rounded-pill fw-medium px-2.5 py-1" style="' + jenisBadgeStyle + ' font-size: 0.68rem;">' + jenis + '</span>' +
                 agendaBadge +
                 gdriveBadge +
               '</div>' +
-              '<time class="small" style="color: #93c5fd; font-size: 0.72rem;">' + tanggal + '</time>' +
+              '<time class="small kajian-card__date" style="color: #93c5fd; font-size: 0.72rem;">' + tanggal + '</time>' +
             '</div>' +
-            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2.5 text-break">' + judul + '</h2>' +
-            '<div class="small mb-2 text-break" style="color: #cbd5e1; font-size: 0.76rem; line-height: 1.6;">' +
-              '<div class="mb-1.5"><span style="color: #94a3b8;">Lokasi:</span> ' + lokasi + '</div>' +
-              '<div><span style="color: #94a3b8;">Operator:</span> ' + operator + '</div>' +
+            '<h2 class="font-savate fst-italic fw-bold text-lime fs-5 lh-sm mb-2.5 text-break kajian-card__title">' + judul + '</h2>' +
+            '<div class="small mb-2 text-break kajian-card__details" style="color: #cbd5e1; font-size: 0.76rem; line-height: 1.6;">' +
+              '<div class="kajian-card__detail"><span style="color: #94a3b8;">Lokasi:</span> ' + lokasi + '</div>' +
+              '<div class="kajian-card__detail"><span style="color: #94a3b8;">Operator:</span> ' + operator + '</div>' +
             '</div>' +
             catatanHtml +
             actionsHtml +
