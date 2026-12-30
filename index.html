@@ -21,7 +21,9 @@
       --panel: rgba(24,30,46,.86);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       background: var(--navy);
@@ -32,17 +34,24 @@
       margin: 0;
     }
 
-    .font-savate { font-family: 'Savate', sans-serif; }
-    .text-lime { color: var(--lime) !important; }
+    .font-savate {
+      font-family: 'Savate', sans-serif;
+    }
+
+    .text-lime {
+      color: var(--lime) !important;
+    }
 
     /* BACKGROUND */
+
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #232d47 0%, #1C2232 52%, #101420 100%);
+      background:
+        radial-gradient(circle at 50% 0%, #232d47 0%, #1C2232 52%, #101420 100%);
     }
 
     .ambient-orb-1 {
@@ -81,6 +90,7 @@
     }
 
     /* NAVBAR */
+
     .topbar-glass {
       background: rgba(28,34,50,.90);
       backdrop-filter: blur(14px);
@@ -102,7 +112,9 @@
       flex-shrink: 0;
     }
 
-    .brand-copy { min-width: 0; }
+    .brand-copy {
+      min-width: 0;
+    }
 
     .brand-title {
       display: block;
@@ -116,6 +128,7 @@
     }
 
     /* PANELS */
+
     .glass-panel {
       background: var(--panel);
       backdrop-filter: blur(14px);
@@ -125,6 +138,7 @@
     }
 
     /* BUTTONS */
+
     .btn-lime {
       background: var(--lime);
       color: var(--navy);
@@ -172,6 +186,7 @@
     }
 
     /* INPUTS */
+
     .form-control,
     .form-select {
       background: rgba(18,23,38,.9);
@@ -182,7 +197,9 @@
       min-width: 0;
     }
 
-    .form-control::placeholder { color: #64748b; }
+    .form-control::placeholder {
+      color: #64748b;
+    }
 
     .form-control:focus,
     .form-select:focus {
@@ -197,7 +214,98 @@
       color: var(--text);
     }
 
+    /* DASHBOARD */
+
+    .dashboard-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-title {
+      font-family: 'Savate', sans-serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--lime);
+      margin: 0;
+    }
+
+    .dashboard-subtitle {
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.6;
+    }
+
+    .dashboard-period {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: 8px;
+      width: min(100%, 240px);
+    }
+
+    .dashboard-section-label {
+      color: #93c5fd;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 10px;
+    }
+
+    .dashboard-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+    }
+
+    .dashboard-kpi,
+    .dashboard-ops-card {
+      background: rgba(18,23,38,.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .dashboard-kpi-label {
+      color: #94a3b8;
+      font-size: .63rem;
+      line-height: 1.5;
+      min-height: 30px;
+    }
+
+    .dashboard-kpi-value {
+      color: var(--lime);
+      font-family: 'Savate', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 7px;
+    }
+
+    .dashboard-ops-value {
+      color: #e2e8f0;
+      font-family: 'Savate', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .dashboard-updated {
+      color: #64748b;
+      font-size: .62rem;
+    }
+
     /* FILTER */
+
     .filter-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0,1fr));
@@ -205,6 +313,7 @@
     }
 
     /* KAJIAN LIST */
+
     #kajianList {
       display: flex;
       flex-direction: column;
@@ -214,6 +323,7 @@
     }
 
     /* KAJIAN CARD */
+
     .kajian-card {
       width: 100%;
       min-width: 0;
@@ -288,6 +398,7 @@
     }
 
     /* CARD ACTIONS */
+
     .card-actions {
       display: flex;
       flex-wrap: wrap;
@@ -306,100 +417,63 @@
     }
 
     /* LOADING */
-    @keyframes spin360 { to { transform: rotate(360deg); } }
-    .spin-anim { animation: spin360 .9s linear infinite; }
 
-    /* DASHBOARD */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+    @keyframes spin360 {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    .dashboard-ops-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .dashboard-kpi,
-    .dashboard-ops-card {
-      min-width: 0;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(18,23,38,.62);
-      overflow-wrap: anywhere;
-    }
-
-    .dashboard-kpi-label {
-      color: #94a3b8;
-      font-size: .68rem;
-      line-height: 1.5;
-      min-height: 2.2em;
-    }
-
-    .dashboard-kpi-value {
-      color: var(--lime);
-      font-family: 'Savate', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 7px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .dashboard-ops-value {
-      color: #e2e8f0;
-      font-size: 1.45rem;
-      font-weight: 500;
-      margin-top: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .dashboard-section-label {
-      color: #93c5fd;
-      font-size: .65rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .dashboard-subtitle {
-      color: #94a3b8;
-      font-size: .7rem;
-      line-height: 1.6;
-    }
-
-    .dashboard-period {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 8px;
-      width: min(100%, 300px);
+    .spin-anim {
+      animation: spin360 .9s linear infinite;
     }
 
     /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .kajian-card { padding: 20px; }
-    }
 
-    @media (max-width: 650px) {
-      .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dashboard-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 768px) {
+      .kajian-card {
+        padding: 20px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .dashboard-ops-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
     }
 
     @media (max-width: 576px) {
-      .brand-wrapper { gap: 10px; }
-      .brand-logo { width: 42px; height: 42px; }
-      .brand-title { font-size: 1.05rem; }
-      .brand-label { font-size: .58rem !important; }
+      .brand-wrapper {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-title {
+        font-size: 1.05rem;
+      }
+
+      .brand-label {
+        font-size: .58rem !important;
+      }
 
       .topbar-glass .btn {
         padding-left: .65rem !important;
         padding-right: .65rem !important;
       }
 
-      .filter-row { grid-template-columns: 1fr; }
-      #kajianList { gap: 12px; }
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+
+      #kajianList {
+        gap: 12px;
+      }
 
       .kajian-card {
         padding: 17px;
@@ -412,25 +486,32 @@
         gap: 10px;
       }
 
-      .card-title { font-size: 1.1rem; }
-      .card-actions { justify-content: flex-start; }
+      .card-title {
+        font-size: 1.1rem;
+      }
+
+      .card-actions {
+        justify-content: flex-start;
+      }
 
       .card-actions .btn {
         flex: 1 1 auto;
         text-align: center;
       }
-    }
 
-    @media (max-width: 420px) {
-      .dashboard-ops-grid { grid-template-columns: 1fr; }
-      .dashboard-kpi,
-      .dashboard-ops-card { padding: 13px; }
-      .dashboard-kpi-value { font-size: 1.7rem; }
+      .dashboard-ops-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-period {
+        width: 100%;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <!-- BACKGROUND -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb-1"></div>
@@ -443,8 +524,13 @@
   <nav class="navbar sticky-top topbar-glass z-2 py-3">
     <div class="container" style="max-width:720px;">
       <div class="d-flex align-items-center justify-content-between gap-3 w-100">
+
         <div class="brand-wrapper">
-          <img src="./logo.png" alt="GSN Logo" class="brand-logo">
+          <img
+            src="./logo.png"
+            alt="GSN Logo"
+            class="brand-logo"
+          >
 
           <div class="brand-copy">
             <div
@@ -454,7 +540,9 @@
               GSN • Arsip Kajian
             </div>
 
-            <div class="brand-title">Gigih Surya Nugraha</div>
+            <div class="brand-title">
+              Gigih Surya Nugraha
+            </div>
           </div>
         </div>
 
@@ -480,24 +568,32 @@
           </svg>
           <span>Segarkan</span>
         </button>
+
       </div>
     </div>
   </nav>
 
   <!-- MAIN -->
-  <main class="container position-relative py-4" style="z-index:10;max-width:720px;">
+  <main
+    class="container position-relative py-4"
+    style="z-index:10;max-width:720px;"
+  >
 
-    <!-- EXECUTIVE OVERVIEW & OPERATIONAL DASHBOARD -->
-    <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4" aria-label="Dashboard operasional">
+    <!-- EXECUTIVE OVERVIEW & DASHBOARD -->
+    <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4">
 
-      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+      <div class="dashboard-header mb-4">
         <div>
-          <div class="dashboard-section-label mb-2">GSN MEDIA • PERFORMANCE</div>
-          <h1 class="font-savate mb-1" style="font-size:1.65rem;color:var(--lime);">
-            Executive Overview
+          <div class="dashboard-section-label mb-2">
+            GSN Media • Executive Overview
+          </div>
+
+          <h1 class="dashboard-title">
+            Operational Dashboard
           </h1>
-          <div id="dashboardPeriodLabel" class="dashboard-subtitle">
-            Ringkasan periode berjalan
+
+          <div class="dashboard-subtitle mt-2">
+            Ringkasan aktivitas dan dokumentasi kajian.
           </div>
         </div>
 
@@ -505,19 +601,19 @@
           <select
             id="dashboardMonth"
             class="form-select py-2"
-            aria-label="Pilih bulan dashboard"
+            aria-label="Periode bulan dashboard"
             onchange="updateDashboard()"
           >
             <option value="ALL">Semua Bulan</option>
-            <option value="01">Januari</option>
-            <option value="02">Februari</option>
-            <option value="03">Maret</option>
-            <option value="04">April</option>
-            <option value="05">Mei</option>
-            <option value="06">Juni</option>
-            <option value="07">Juli</option>
-            <option value="08">Agustus</option>
-            <option value="09">September</option>
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
             <option value="10">Oktober</option>
             <option value="11">November</option>
             <option value="12">Desember</option>
@@ -526,7 +622,7 @@
           <select
             id="dashboardYear"
             class="form-select py-2"
-            aria-label="Pilih tahun dashboard"
+            aria-label="Periode tahun dashboard"
             onchange="updateDashboard()"
           >
             <option value="ALL">Semua Tahun</option>
@@ -534,67 +630,87 @@
         </div>
       </div>
 
-      <!-- EXECUTIVE KPI -->
+      <div class="dashboard-section-label">
+        Executive Summary
+      </div>
+
       <div class="dashboard-grid mb-4">
+
         <div class="dashboard-kpi">
-          <div class="dashboard-kpi-label">Total Kajian</div>
-          <div class="dashboard-kpi-value" id="dashTotal">—</div>
-          <div class="dashboard-subtitle">Seluruh agenda</div>
+          <div class="dashboard-kpi-label">
+            Total Kajian
+          </div>
+          <div class="dashboard-kpi-value" id="dashTotal">0</div>
         </div>
 
         <div class="dashboard-kpi">
-          <div class="dashboard-kpi-label">Terlaksana</div>
-          <div class="dashboard-kpi-value" id="dashDone">—</div>
-          <div class="dashboard-subtitle">Agenda terlaksana</div>
+          <div class="dashboard-kpi-label">
+            Terlaksana
+          </div>
+          <div class="dashboard-kpi-value" id="dashDone">0</div>
         </div>
 
         <div class="dashboard-kpi">
-          <div class="dashboard-kpi-label">Rekaman Tersedia</div>
-          <div class="dashboard-kpi-value" id="dashRecorded">—</div>
-          <div class="dashboard-subtitle">Memiliki link rekaman</div>
+          <div class="dashboard-kpi-label">
+            Ada Rekaman
+          </div>
+          <div class="dashboard-kpi-value" id="dashRecorded">0</div>
         </div>
 
         <div class="dashboard-kpi">
-          <div class="dashboard-kpi-label">Tidak Diliput</div>
-          <div class="dashboard-kpi-value" id="dashNotCovered">—</div>
-          <div class="dashboard-subtitle">Agenda tanpa peliputan</div>
+          <div class="dashboard-kpi-label">
+            Tidak Diliput
+          </div>
+          <div class="dashboard-kpi-value" id="dashNotCovered">0</div>
+        </div>
+
+      </div>
+
+      <div class="dashboard-section-label">
+        Operational Monitoring
+      </div>
+
+      <div class="dashboard-ops-grid">
+
+        <div class="dashboard-ops-card">
+          <div class="dashboard-kpi-label">
+            Belum Ada Rekaman
+          </div>
+          <div class="dashboard-ops-value" id="dashMissingRecording">0</div>
+        </div>
+
+        <div class="dashboard-ops-card">
+          <div class="dashboard-kpi-label">
+            Agenda Mendatang
+          </div>
+          <div class="dashboard-ops-value" id="dashUpcoming">0</div>
+        </div>
+
+        <div class="dashboard-ops-card">
+          <div class="dashboard-kpi-label">
+            Dibatalkan
+          </div>
+          <div class="dashboard-ops-value" id="dashCancelled">0</div>
+        </div>
+
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4">
+        <div
+          id="dashboardPeriodLabel"
+          class="dashboard-subtitle"
+        >
+          Periode berjalan
+        </div>
+
+        <div
+          id="dashboardUpdated"
+          class="dashboard-updated"
+        >
+          Menunggu data...
         </div>
       </div>
 
-      <!-- OPERATIONAL MONITORING -->
-      <div class="border-top pt-3">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-          <div>
-            <div class="dashboard-section-label mb-1">OPERATIONAL MONITORING</div>
-            <div class="small fw-medium">Perlu Tindak Lanjut</div>
-          </div>
-          <div class="dashboard-subtitle">Status berdasarkan data arsip</div>
-        </div>
-
-        <div class="dashboard-ops-grid">
-          <div class="dashboard-ops-card">
-            <div class="dashboard-kpi-label">Rekaman Belum Tersedia</div>
-            <div class="dashboard-ops-value" id="dashMissingRecording">—</div>
-            <div class="dashboard-subtitle">Terlaksana, tanpa link rekaman</div>
-          </div>
-
-          <div class="dashboard-ops-card">
-            <div class="dashboard-kpi-label">Belum Terlaksana</div>
-            <div class="dashboard-ops-value" id="dashUpcoming">—</div>
-            <div class="dashboard-subtitle">Agenda belum selesai</div>
-          </div>
-
-          <div class="dashboard-ops-card">
-            <div class="dashboard-kpi-label">Dibatalkan</div>
-            <div class="dashboard-ops-value" id="dashCancelled">—</div>
-            <div class="dashboard-subtitle">Agenda berstatus batal</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="dashboardUpdated" class="dashboard-subtitle mt-3">
-        Menunggu data dari database...
-      </div>
     </section>
 
     <!-- SEARCH & FILTER -->
@@ -612,6 +728,7 @@
 
       <!-- JENIS -->
       <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+
         <button
           type="button"
           data-val="ALL"
@@ -638,10 +755,12 @@
         >
           Tematik
         </button>
+
       </div>
 
       <!-- FILTER -->
       <div class="filter-row mb-3">
+
         <select
           id="bulanFilter"
           onchange="filterList()"
@@ -671,6 +790,7 @@
           <option value="Sudah Disimpan">Sudah Disimpan</option>
           <option value="Belum Disimpan">Belum Disimpan</option>
         </select>
+
       </div>
 
       <!-- SUMMARY -->
@@ -678,7 +798,9 @@
         class="d-flex align-items-center justify-content-between pt-3 border-top"
         style="font-size:.75rem;color:#94a3b8;"
       >
-        <span id="summaryText">Menghubungkan ke database...</span>
+        <span id="summaryText">
+          Menghubungkan ke database...
+        </span>
 
         <button
           type="button"
@@ -689,10 +811,14 @@
           Reset
         </button>
       </div>
+
     </section>
 
     <!-- LOADING -->
-    <div id="loadingBox" class="glass-panel p-4 text-center shadow">
+    <div
+      id="loadingBox"
+      class="glass-panel p-4 text-center shadow"
+    >
       <div
         class="spinner-border spinner-border-sm text-lime me-2"
         role="status"
@@ -709,7 +835,10 @@
       class="alert alert-danger d-none rounded-4"
       style="background:rgba(127,29,29,.55);color:#fecaca;"
     >
-      <div class="fw-semibold small">Gagal memuat data</div>
+      <div class="fw-semibold small">
+        Gagal memuat data
+      </div>
+
       <div id="errorDetail" class="small mt-1"></div>
     </div>
 
@@ -717,7 +846,10 @@
     <section id="kajianList" class="d-none"></section>
 
     <!-- EMPTY STATE -->
-    <div id="emptyBox" class="glass-panel p-5 text-center d-none">
+    <div
+      id="emptyBox"
+      class="glass-panel p-5 text-center d-none"
+    >
       <div class="fw-medium small" style="color:#e2e8f0;">
         Data kajian tidak ditemukan
       </div>
@@ -726,6 +858,7 @@
         Coba kata kunci lain atau ubah filter yang dipilih.
       </div>
     </div>
+
   </main>
 
   <!-- TOAST -->
@@ -741,7 +874,10 @@
       aria-atomic="true"
     >
       <div class="d-flex">
-        <div id="toastMessage" class="toast-body small fw-medium py-1">
+        <div
+          id="toastMessage"
+          class="toast-body small fw-medium py-1"
+        >
           Link disalin
         </div>
       </div>
@@ -762,11 +898,31 @@
     var selectedJenis = 'ALL';
 
     window.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('dashboardMonth').value =
-        String(new Date().getMonth() + 1).padStart(2, '0');
-
+      setDashboardCurrentPeriod();
       fetchKajian();
     });
+
+
+    /* =====================================
+       CURRENT PERIOD
+    ===================================== */
+
+    function getCurrentYearMonth() {
+      var now = new Date();
+
+      return now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0');
+    }
+
+    function setDashboardCurrentPeriod() {
+      var now = new Date();
+
+      document.getElementById('dashboardMonth').value =
+        String(now.getMonth() + 1);
+
+      document.getElementById('dashboardYear').value =
+        String(now.getFullYear());
+    }
 
 
     /* =====================================
@@ -774,6 +930,7 @@
     ===================================== */
 
     function fetchKajian() {
+
       var loadingBox = document.getElementById('loadingBox');
       var errorBox = document.getElementById('errorBox');
       var kajianList = document.getElementById('kajianList');
@@ -790,6 +947,7 @@
       syncIcon.classList.add('spin-anim');
 
       fetch(API_URL, { cache: 'no-store' })
+
         .then(function(res) {
           if (!res.ok) {
             throw new Error(
@@ -799,7 +957,9 @@
 
           return res.json();
         })
+
         .then(function(payload) {
+
           syncIcon.classList.remove('spin-anim');
 
           var rows = Array.isArray(payload)
@@ -812,16 +972,18 @@
 
           dataset = rows;
 
+          populateBulanOptions(dataset);
+          populateStatusOptions(dataset);
           populateDashboardYearOptions(dataset);
           updateDashboard();
 
-          populateBulanOptions(dataset);
-          populateStatusOptions(dataset);
-
           loadingBox.classList.add('d-none');
+
           filterList();
         })
+
         .catch(function(err) {
+
           syncIcon.classList.remove('spin-anim');
 
           loadingBox.classList.add('d-none');
@@ -832,7 +994,6 @@
             'Pastikan URL Apps Script valid dan akses Web App diatur ke Anyone.';
 
           summaryText.textContent = '0 data';
-          updateDashboard();
         });
     }
 
@@ -856,39 +1017,53 @@
     }
 
     function extractYearMonth(val) {
+
       if (!val) return '';
 
       var s = stripDayPrefix(val);
 
-      var dmy = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})/);
+      var dmy = s.match(
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})/
+      );
 
       if (dmy) {
         var year = Number(dmy[3]);
+
         if (year < 100) year += 2000;
 
-        return year + '-' + String(dmy[2]).padStart(2, '0');
+        return year + '-' +
+          String(dmy[2]).padStart(2, '0');
       }
 
-      var iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      var iso = s.match(
+        /^(\d{4})-(\d{1,2})-(\d{1,2})/
+      );
 
       if (iso) {
-        return iso[1] + '-' + String(iso[2]).padStart(2, '0');
+        return iso[1] + '-' +
+          String(iso[2]).padStart(2, '0');
       }
 
-      var slash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      var slash = s.match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/
+      );
 
       if (slash) {
         var yearSlash = Number(slash[3]);
+
         if (yearSlash < 100) yearSlash += 2000;
 
-        return yearSlash + '-' + String(slash[2]).padStart(2, '0');
+        return yearSlash + '-' +
+          String(slash[2]).padStart(2, '0');
       }
 
       return '';
     }
 
     function formatMonthLabel(ym) {
+
       var parts = String(ym).split('-');
+
       if (parts.length !== 2) return ym;
 
       var d = new Date(
@@ -905,129 +1080,18 @@
 
 
     /* =====================================
-       EXECUTIVE & OPERATIONAL DASHBOARD
-    ===================================== */
-
-    function populateDashboardYearOptions(rows) {
-      var select = document.getElementById('dashboardYear');
-      var previous = select.value;
-      var years = new Set();
-
-      rows.forEach(function(row) {
-        var ym = extractYearMonth(row.tanggal);
-        if (ym) years.add(ym.slice(0, 4));
-      });
-
-      var currentYear = String(new Date().getFullYear());
-      years.add(currentYear);
-
-      var sortedYears = Array.from(years).sort().reverse();
-
-      select.innerHTML =
-        '<option value="ALL">Semua Tahun</option>' +
-        sortedYears.map(function(year) {
-          return '<option value="' + esc(year) + '">' +
-            esc(year) +
-            '</option>';
-        }).join('');
-
-      if (previous && Array.from(select.options).some(function(opt) {
-        return opt.value === previous;
-      })) {
-        select.value = previous;
-      } else {
-        select.value = currentYear;
-      }
-
-      var monthSelect = document.getElementById('dashboardMonth');
-
-      if (!monthSelect.value) {
-        monthSelect.value =
-          String(new Date().getMonth() + 1).padStart(2, '0');
-      }
-    }
-
-    function updateDashboard() {
-      var month = document.getElementById('dashboardMonth').value;
-      var year = document.getElementById('dashboardYear').value;
-
-      var selectedRows = dataset.filter(function(row) {
-        var ym = extractYearMonth(row.tanggal);
-        if (!ym) return false;
-
-        var rowYear = ym.slice(0, 4);
-        var rowMonth = ym.slice(5, 7);
-
-        return (year === 'ALL' || rowYear === year) &&
-               (month === 'ALL' || rowMonth === month);
-      });
-
-      function statusIs(row, expected) {
-        return String(row.status || '').trim().toLowerCase() ===
-          expected.toLowerCase();
-      }
-
-      var total = selectedRows.length;
-
-      var done = selectedRows.filter(function(row) {
-        return statusIs(row, 'Terlaksana');
-      }).length;
-
-      var recorded = selectedRows.filter(function(row) {
-        return !!cleanUrl(row.link_rekaman);
-      }).length;
-
-      var notCovered = selectedRows.filter(function(row) {
-        return statusIs(row, 'Tidak Diliput');
-      }).length;
-
-      var missingRecording = selectedRows.filter(function(row) {
-        return statusIs(row, 'Terlaksana') &&
-          !cleanUrl(row.link_rekaman);
-      }).length;
-
-      var upcoming = selectedRows.filter(function(row) {
-        return statusIs(row, 'Belum Terlaksana');
-      }).length;
-
-      var cancelled = selectedRows.filter(function(row) {
-        return statusIs(row, 'Dibatalkan');
-      }).length;
-
-      document.getElementById('dashTotal').textContent = total;
-      document.getElementById('dashDone').textContent = done;
-      document.getElementById('dashRecorded').textContent = recorded;
-      document.getElementById('dashNotCovered').textContent = notCovered;
-      document.getElementById('dashMissingRecording').textContent =
-        missingRecording;
-      document.getElementById('dashUpcoming').textContent = upcoming;
-      document.getElementById('dashCancelled').textContent = cancelled;
-
-      var monthLabel = month === 'ALL'
-        ? 'Semua Bulan'
-        : document.getElementById('dashboardMonth').selectedOptions[0].text;
-
-      var yearLabel = year === 'ALL' ? 'Semua Tahun' : year;
-
-      document.getElementById('dashboardPeriodLabel').textContent =
-        'Ringkasan ' + monthLabel + ' ' + yearLabel;
-
-      document.getElementById('dashboardUpdated').textContent =
-        total + ' agenda masuk dalam periode ini • Dashboard tidak dipengaruhi filter arsip di bawah.';
-    }
-
-
-    /* =====================================
        FILTER OPTIONS
     ===================================== */
 
     function populateBulanOptions(rows) {
+
       var select = document.getElementById('bulanFilter');
       var current = select.value;
       var months = new Set();
 
       rows.forEach(function(row) {
         var ym = extractYearMonth(row.tanggal);
+
         if (ym) months.add(ym);
       });
 
@@ -1047,19 +1111,34 @@
 
       select.innerHTML = options.join('');
 
+      var currentMonth = getCurrentYearMonth();
+
+      /*
+        Prioritas:
+        1. Pertahankan pilihan manual yang masih tersedia.
+        2. Jika belum ada pilihan, gunakan bulan berjalan.
+        3. Jika bulan berjalan tidak memiliki data, tampilkan semua bulan.
+      */
+
       select.value = sorted.includes(current)
         ? current
-        : 'ALL';
+        : (
+            sorted.includes(currentMonth)
+              ? currentMonth
+              : 'ALL'
+          );
     }
 
 
     function populateStatusOptions(rows) {
+
       var select = document.getElementById('statusKajianFilter');
       var current = select.value;
       var statuses = new Set(['Terlaksana']);
 
       rows.forEach(function(row) {
         var status = String(row.status || '').trim();
+
         if (status) statuses.add(status);
       });
 
@@ -1077,11 +1156,158 @@
 
       select.innerHTML = options.join('');
 
-      var exists = Array.from(select.options).some(function(option) {
-        return option.value === current;
-      });
+      var exists = Array.from(select.options).some(
+        function(option) {
+          return option.value === current;
+        }
+      );
 
       select.value = exists ? current : 'ALL';
+    }
+
+
+    /* =====================================
+       DASHBOARD
+    ===================================== */
+
+    function populateDashboardYearOptions(rows) {
+
+      var select = document.getElementById('dashboardYear');
+      var current = select.value;
+      var years = new Set();
+
+      rows.forEach(function(row) {
+        var ym = extractYearMonth(row.tanggal);
+
+        if (ym) {
+          years.add(ym.substring(0, 4));
+        }
+      });
+
+      var currentYear = String(new Date().getFullYear());
+      years.add(currentYear);
+
+      var sorted = Array.from(years).sort().reverse();
+
+      var options = [
+        '<option value="ALL">Semua Tahun</option>'
+      ];
+
+      sorted.forEach(function(year) {
+        options.push(
+          '<option value="' + esc(year) + '">' +
+          esc(year) +
+          '</option>'
+        );
+      });
+
+      select.innerHTML = options.join('');
+
+      select.value = sorted.includes(current)
+        ? current
+        : currentYear;
+    }
+
+
+    function updateDashboard() {
+
+      var month = document.getElementById('dashboardMonth').value;
+      var year = document.getElementById('dashboardYear').value;
+
+      var filtered = dataset.filter(function(row) {
+
+        var ym = extractYearMonth(row.tanggal);
+
+        if (!ym) return false;
+
+        var rowYear = ym.substring(0, 4);
+        var rowMonth = String(Number(ym.substring(5, 7)));
+
+        var matchYear =
+          year === 'ALL' || rowYear === year;
+
+        var matchMonth =
+          month === 'ALL' || rowMonth === month;
+
+        return matchYear && matchMonth;
+      });
+
+      var total = filtered.length;
+      var done = 0;
+      var recorded = 0;
+      var notCovered = 0;
+      var missingRecording = 0;
+      var upcoming = 0;
+      var cancelled = 0;
+
+      filtered.forEach(function(row) {
+
+        var status = String(row.status || '')
+          .trim()
+          .toLowerCase();
+
+        var recording = cleanUrl(row.link_rekaman);
+
+        if (status === 'terlaksana') {
+          done++;
+
+          if (recording) {
+            recorded++;
+          } else {
+            missingRecording++;
+          }
+        }
+
+        if (status === 'tidak diliput') {
+          notCovered++;
+        }
+
+        if (status === 'belum terlaksana') {
+          upcoming++;
+        }
+
+        if (status === 'dibatalkan') {
+          cancelled++;
+        }
+      });
+
+      document.getElementById('dashTotal').textContent = total;
+      document.getElementById('dashDone').textContent = done;
+      document.getElementById('dashRecorded').textContent = recorded;
+      document.getElementById('dashNotCovered').textContent = notCovered;
+
+      document.getElementById('dashMissingRecording').textContent =
+        missingRecording;
+
+      document.getElementById('dashUpcoming').textContent =
+        upcoming;
+
+      document.getElementById('dashCancelled').textContent =
+        cancelled;
+
+      var monthLabel = month === 'ALL'
+        ? 'Semua Bulan'
+        : new Date(
+            2000,
+            Number(month) - 1,
+            1
+          ).toLocaleDateString('id-ID', {
+            month: 'long'
+          });
+
+      var yearLabel = year === 'ALL'
+        ? 'Semua Tahun'
+        : year;
+
+      document.getElementById('dashboardPeriodLabel').textContent =
+        'Periode: ' + monthLabel + ' ' + yearLabel;
+
+      document.getElementById('dashboardUpdated').textContent =
+        'Diperbarui: ' +
+        new Date().toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
     }
 
 
@@ -1090,23 +1316,41 @@
     ===================================== */
 
     function selectJenis(value) {
+
       selectedJenis = value;
 
-      document.querySelectorAll('.chip-btn').forEach(function(button) {
-        var active = button.getAttribute('data-val') === value;
+      document.querySelectorAll('.chip-btn').forEach(
+        function(button) {
 
-        button.className = active
-          ? 'btn btn-sm rounded-pill px-3 btn-lime chip-btn'
-          : 'btn btn-sm rounded-pill px-3 btn-ghost-dark chip-btn';
-      });
+          var active =
+            button.getAttribute('data-val') === value;
+
+          button.className = active
+            ? 'btn btn-sm rounded-pill px-3 btn-lime chip-btn'
+            : 'btn btn-sm rounded-pill px-3 btn-ghost-dark chip-btn';
+        }
+      );
 
       filterList();
     }
 
 
     function resetFilters() {
+
       document.getElementById('keywordInput').value = '';
-      document.getElementById('bulanFilter').value = 'ALL';
+
+      var monthSelect = document.getElementById('bulanFilter');
+      var currentMonth = getCurrentYearMonth();
+
+      var hasCurrentMonth = Array.from(monthSelect.options)
+        .some(function(option) {
+          return option.value === currentMonth;
+        });
+
+      monthSelect.value = hasCurrentMonth
+        ? currentMonth
+        : 'ALL';
+
       document.getElementById('statusKajianFilter').value = 'ALL';
       document.getElementById('gdriveFilter').value = 'ALL';
 
@@ -1115,6 +1359,7 @@
 
 
     function filterList() {
+
       var keyword = (
         document.getElementById('keywordInput').value || ''
       ).trim().toLowerCase();
@@ -1124,6 +1369,7 @@
       var gdrive = document.getElementById('gdriveFilter').value;
 
       var filtered = dataset.filter(function(row) {
+
         var jenis = String(row.jenis || '').trim();
         var ym = extractYearMonth(row.tanggal);
         var statusKajian = String(row.status || '').trim();
@@ -1180,6 +1426,7 @@
     ===================================== */
 
     function renderList(items) {
+
       var kajianList = document.getElementById('kajianList');
       var emptyBox = document.getElementById('emptyBox');
       var summaryText = document.getElementById('summaryText');
@@ -1188,9 +1435,12 @@
         items.length + ' dari ' + dataset.length + ' kajian';
 
       if (!items.length) {
+
         kajianList.classList.add('d-none');
         kajianList.innerHTML = '';
+
         emptyBox.classList.remove('d-none');
+
         return;
       }
 
@@ -1198,6 +1448,7 @@
       kajianList.classList.remove('d-none');
 
       kajianList.innerHTML = items.map(function(row) {
+
         var judul = esc(row.judul || 'Tanpa Judul');
         var tanggal = esc(formatDateTime(row.tanggal));
 
@@ -1216,14 +1467,18 @@
         var liveUrl = cleanUrl(row.link_livestreaming);
 
         /* Badge jenis */
-        var isTematik = jenisRaw.toLowerCase() === 'tematik';
+
+        var isTematik =
+          jenisRaw.toLowerCase() === 'tematik';
 
         var jenisStyle = isTematik
           ? 'background:rgba(59,130,246,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.35);'
           : 'background:rgba(200,245,0,.16);color:#C8F500;border:1px solid rgba(200,245,0,.35);';
 
         /* Badge GDrive */
-        var isSaved = statusGdrive.toLowerCase().includes('sudah');
+
+        var isSaved =
+          statusGdrive.toLowerCase().includes('sudah');
 
         var gdriveStyle = isSaved
           ? 'background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);'
@@ -1244,9 +1499,11 @@
           : '';
 
         /* Action buttons */
+
         var buttons = [];
 
         if (rekamanUrl) {
+
           buttons.push(
             '<button type="button" onclick="copyLink(\'' +
             esc(rekamanUrl) +
@@ -1261,6 +1518,7 @@
         }
 
         if (yt4kUrl) {
+
           buttons.push(
             '<a href="' +
             esc(yt4kUrl) +
@@ -1269,6 +1527,7 @@
         }
 
         if (liveUrl) {
+
           buttons.push(
             '<a href="' +
             esc(liveUrl) +
@@ -1277,42 +1536,67 @@
         }
 
         var actionsHtml = buttons.length
-          ? '<div class="card-actions">' + buttons.join('') + '</div>'
+          ? '<div class="card-actions">' +
+              buttons.join('') +
+            '</div>'
           : '<div class="card-actions"><span class="badge rounded-3 px-3 py-2" style="background:rgba(30,41,59,.75);color:#64748b;">Belum Ada Link</span></div>';
 
         var notesHtml = catatan
           ? '<div class="card-notes">' + esc(catatan) + '</div>'
           : '';
 
+        /* CARD STRUCTURE */
+
         return (
+
           '<article class="glass-panel kajian-card">' +
+
             '<div class="card-header-info">' +
+
               '<div class="card-badges">' +
+
                 '<span class="badge rounded-pill fw-medium" style="' +
                   jenisStyle +
                   'font-size:.68rem;">' +
                   jenis +
                 '</span>' +
+
                 agendaBadge +
                 gdriveBadge +
+
               '</div>' +
-              '<time class="card-date">' + tanggal + '</time>' +
+
+              '<time class="card-date">' +
+                tanggal +
+              '</time>' +
+
             '</div>' +
-            '<h2 class="card-title">' + judul + '</h2>' +
+
+            '<h2 class="card-title">' +
+              judul +
+            '</h2>' +
+
             '<div class="card-details">' +
+
               '<div>' +
                 '<span style="color:#94a3b8;">Lokasi:</span> ' +
                 lokasi +
               '</div>' +
+
               '<div>' +
                 '<span style="color:#94a3b8;">Operator:</span> ' +
                 operator +
               '</div>' +
+
             '</div>' +
+
             notesHtml +
             actionsHtml +
+
           '</article>'
+
         );
+
       }).join('');
     }
 
@@ -1322,18 +1606,28 @@
     ===================================== */
 
     function copyLink(url) {
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
+
         navigator.clipboard.writeText(url)
           .then(function() {
             showToast('Link rekaman disalin');
           });
+
       } else {
+
         var temp = document.createElement('textarea');
+
         temp.value = url;
+
         document.body.appendChild(temp);
+
         temp.select();
+
         document.execCommand('copy');
+
         document.body.removeChild(temp);
+
         showToast('Link rekaman disalin');
       }
     }
@@ -1344,6 +1638,7 @@
     ===================================== */
 
     function showToast(message) {
+
       document.getElementById('toastMessage').textContent = message;
 
       var toastElement = document.getElementById('liveToast');
@@ -1362,6 +1657,7 @@
     ===================================== */
 
     function formatDateTime(value) {
+
       if (!value) return '-';
 
       var raw = String(value).trim();
@@ -1377,10 +1673,13 @@
       var match;
 
       /* DD-MM-YYYY */
+
       match = s.match(patterns[0]);
 
       if (match) {
+
         var year = Number(match[3]);
+
         if (year < 100) year += 2000;
 
         return buildDate(
@@ -1394,9 +1693,11 @@
       }
 
       /* YYYY-MM-DD */
+
       match = s.match(patterns[1]);
 
       if (match) {
+
         return buildDate(
           Number(match[1]),
           Number(match[2]),
@@ -1408,10 +1709,13 @@
       }
 
       /* DD/MM/YYYY */
+
       match = s.match(patterns[2]);
 
       if (match) {
+
         var yearSlash = Number(match[3]);
+
         if (yearSlash < 100) yearSlash += 2000;
 
         return buildDate(
@@ -1429,6 +1733,7 @@
 
 
     function buildDate(year, month, day, hour, minute, prefix) {
+
       var date = new Date(year, month - 1, day);
 
       if (isNaN(date.getTime())) return '-';
@@ -1455,6 +1760,7 @@
     ===================================== */
 
     function cleanUrl(raw) {
+
       if (!raw) return '';
 
       var value = String(raw).trim();
@@ -1466,6 +1772,7 @@
 
 
     function esc(value) {
+
       return String(value)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1473,6 +1780,8 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
   </script>
+
 </body>
 </html>
