@@ -598,6 +598,7 @@
         </div>
 
         <div class="dashboard-period">
+
           <select
             id="dashboardMonth"
             class="form-select py-2"
@@ -791,6 +792,22 @@
           <option value="Belum Disimpan">Belum Disimpan</option>
         </select>
 
+      </div>
+
+      <!-- FILTER CATATAN -->
+      <div class="mb-3">
+        <label
+          class="d-inline-flex align-items-center gap-2 small"
+          style="color:#cbd5e1;cursor:pointer;"
+        >
+          <input
+            type="checkbox"
+            id="onlyWithNotes"
+            onchange="filterList()"
+            style="accent-color:#C8F500;width:16px;height:16px;"
+          >
+          <span>Hanya tampilkan kajian yang memiliki catatan</span>
+        </label>
       </div>
 
       <!-- SUMMARY -->
@@ -1184,6 +1201,7 @@
         }
       });
 
+
       var currentYear = String(new Date().getFullYear());
       years.add(currentYear);
 
@@ -1353,6 +1371,7 @@
 
       document.getElementById('statusKajianFilter').value = 'ALL';
       document.getElementById('gdriveFilter').value = 'ALL';
+      document.getElementById('onlyWithNotes').checked = false;
 
       selectJenis('ALL');
     }
@@ -1367,6 +1386,7 @@
       var bulan = document.getElementById('bulanFilter').value;
       var status = document.getElementById('statusKajianFilter').value;
       var gdrive = document.getElementById('gdriveFilter').value;
+      var onlyWithNotes = document.getElementById('onlyWithNotes').checked;
 
       var filtered = dataset.filter(function(row) {
 
@@ -1408,12 +1428,19 @@
         var matchKeyword =
           !keyword || textBlob.includes(keyword);
 
+        var hasNotes =
+          String(row.catatan || '').trim().length > 0;
+
+        var matchNotes =
+          !onlyWithNotes || hasNotes;
+
         return (
           matchJenis &&
           matchBulan &&
           matchStatus &&
           matchGdrive &&
-          matchKeyword
+          matchKeyword &&
+          matchNotes
         );
       });
 
