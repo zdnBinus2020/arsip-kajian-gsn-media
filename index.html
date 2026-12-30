@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1C2232">
   <title>Arsip Kajian — Gigih Surya Nugraha</title>
 
+  <!-- Fonts & Bootstrap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Savate:wght@400..900&display=swap" rel="stylesheet">
@@ -19,70 +18,57 @@
       --text: #e6ecf8;
       --muted: #94a3b8;
       --border: rgba(148,163,184,.18);
-      --panel: rgba(24,30,46,.88);
+      --panel: rgba(24,30,46,.86);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
       background: var(--navy);
       color: var(--text);
       font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
     }
 
-    /* BACKGROUND */
+    .font-savate { font-family: 'Savate', sans-serif; }
+    .text-lime { color: var(--lime) !important; }
 
+    /* BACKGROUND */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(
-        circle at 50% 0%,
-        #232d47 0%,
-        #1C2232 52%,
-        #101420 100%
-      );
+      background: radial-gradient(circle at 50% 0%, #232d47 0%, #1C2232 52%, #101420 100%);
     }
 
-    .ambient-orb {
+    .ambient-orb-1 {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-    }
-
-    .orb-one {
       top: -12%;
       left: -18%;
       width: 65vw;
       height: 65vw;
       max-width: 520px;
       max-height: 520px;
-      background: radial-gradient(
-        circle,
-        rgba(37,99,235,.34),
-        transparent 75%
-      );
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,.34), transparent 75%);
+      filter: blur(56px);
     }
 
-    .orb-two {
-      right: -20%;
+    .ambient-orb-2 {
+      position: absolute;
       bottom: 8%;
+      right: -20%;
       width: 70vw;
       height: 70vw;
       max-width: 560px;
       max-height: 560px;
-      background: radial-gradient(
-        circle,
-        rgba(59,130,246,.22),
-        transparent 75%
-      );
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.22), transparent 75%);
+      filter: blur(68px);
     }
 
     .film-grain {
@@ -90,14 +76,13 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: .05;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* NAVBAR */
-
     .topbar-glass {
-      background: rgba(28,34,50,.92);
+      background: rgba(28,34,50,.90);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -117,15 +102,7 @@
       flex-shrink: 0;
     }
 
-    .brand-copy {
-      min-width: 0;
-    }
-
-    .brand-label {
-      font-size: .65rem;
-      letter-spacing: .18em;
-      color: #93c5fd;
-    }
+    .brand-copy { min-width: 0; }
 
     .brand-title {
       display: block;
@@ -139,7 +116,6 @@
     }
 
     /* PANELS */
-
     .glass-panel {
       background: var(--panel);
       backdrop-filter: blur(14px);
@@ -149,11 +125,6 @@
     }
 
     /* BUTTONS */
-
-    .text-lime {
-      color: var(--lime) !important;
-    }
-
     .btn-lime {
       background: var(--lime);
       color: var(--navy);
@@ -184,7 +155,7 @@
     }
 
     .btn-ghost-dark:hover {
-      color: #fff;
+      color: white;
       background: rgba(38,47,69,.92);
     }
 
@@ -201,25 +172,22 @@
     }
 
     /* INPUTS */
-
     .form-control,
     .form-select {
-      min-width: 0;
       background: rgba(18,23,38,.9);
       color: var(--text);
       border: 1px solid rgba(148,163,184,.25);
       border-radius: 12px;
       font-size: .8rem;
+      min-width: 0;
     }
 
-    .form-control::placeholder {
-      color: #64748b;
-    }
+    .form-control::placeholder { color: #64748b; }
 
     .form-control:focus,
     .form-select:focus {
       background: #121726;
-      color: #fff;
+      color: white;
       border-color: var(--lime);
       box-shadow: 0 0 0 .2rem rgba(200,245,0,.2);
     }
@@ -230,15 +198,13 @@
     }
 
     /* FILTER */
-
     .filter-row {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
+      grid-template-columns: repeat(3, minmax(0,1fr));
       gap: 10px;
     }
 
     /* KAJIAN LIST */
-
     #kajianList {
       display: flex;
       flex-direction: column;
@@ -247,6 +213,7 @@
       min-width: 0;
     }
 
+    /* KAJIAN CARD */
     .kajian-card {
       width: 100%;
       min-width: 0;
@@ -294,8 +261,9 @@
       font-style: italic;
       line-height: 1.4;
       color: var(--lime);
-      margin: 0 0 14px;
+      margin-bottom: 14px;
       overflow-wrap: anywhere;
+      word-break: normal;
     }
 
     .card-details {
@@ -319,54 +287,7 @@
       white-space: pre-line;
     }
 
-    /* STATUS BADGES */
-
-    .status-terlaksana {
-      background: rgba(190,230,160,.17);
-      color: #c9e9ad;
-      border: 1px solid rgba(190,230,160,.48);
-    }
-
-    .status-dibatalkan {
-      background: rgba(185,20,20,.18);
-      color: #ff7777;
-      border: 1px solid rgba(239,68,68,.48);
-    }
-
-    .status-belum {
-      background: rgba(226,232,240,.14);
-      color: #e2e8f0;
-      border: 1px solid rgba(203,213,225,.4);
-    }
-
-    .status-tidak-diliput {
-      background: rgba(64,64,64,.5);
-      color: #d1d5db;
-      border: 1px solid rgba(156,163,175,.42);
-    }
-
-    .status-default {
-      background: rgba(51,65,85,.85);
-      color: #cbd5e1;
-      border: 1px solid rgba(148,163,184,.25);
-    }
-
-    /* GDRIVE BADGES */
-
-    .gdrive-saved {
-      background: rgba(16,185,129,.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(52,211,153,.35);
-    }
-
-    .gdrive-pending {
-      background: rgba(245,158,11,.16);
-      color: #fcd34d;
-      border: 1px solid rgba(251,191,36,.35);
-    }
-
     /* CARD ACTIONS */
-
     .card-actions {
       display: flex;
       flex-wrap: wrap;
@@ -385,50 +306,100 @@
     }
 
     /* LOADING */
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+    .spin-anim { animation: spin360 .9s linear infinite; }
 
-    .spin-anim {
-      animation: spin360 .9s linear infinite;
+    /* DASHBOARD */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    @keyframes spin360 {
-      to { transform: rotate(360deg); }
+    .dashboard-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    /* TABLET */
-
-    @media(max-width:768px) {
-      .kajian-card {
-        padding: 20px;
-      }
+    .dashboard-kpi,
+    .dashboard-ops-card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(18,23,38,.62);
+      overflow-wrap: anywhere;
     }
 
-    /* MOBILE */
+    .dashboard-kpi-label {
+      color: #94a3b8;
+      font-size: .68rem;
+      line-height: 1.5;
+      min-height: 2.2em;
+    }
 
-    @media(max-width:576px) {
-      .brand-wrapper {
-        gap: 10px;
+    .dashboard-kpi-value {
+      color: var(--lime);
+      font-family: 'Savate', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-ops-value {
+      color: #e2e8f0;
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-section-label {
+      color: #93c5fd;
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-subtitle {
+      color: #94a3b8;
+      font-size: .7rem;
+      line-height: 1.6;
+    }
+
+    .dashboard-period {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      width: min(100%, 300px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .kajian-card { padding: 20px; }
+    }
+
+    @media (max-width: 650px) {
+      .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 576px) {
+      .brand-wrapper { gap: 10px; }
+      .brand-logo { width: 42px; height: 42px; }
+      .brand-title { font-size: 1.05rem; }
+      .brand-label { font-size: .58rem !important; }
+
+      .topbar-glass .btn {
+        padding-left: .65rem !important;
+        padding-right: .65rem !important;
       }
 
-      .brand-logo {
-        width: 42px;
-        height: 42px;
-      }
-
-      .brand-title {
-        font-size: 1.05rem;
-      }
-
-      .brand-label {
-        font-size: .58rem;
-      }
-
-      .filter-row {
-        grid-template-columns: 1fr;
-      }
-
-      #kajianList {
-        gap: 12px;
-      }
+      .filter-row { grid-template-columns: 1fr; }
+      #kajianList { gap: 12px; }
 
       .kajian-card {
         padding: 17px;
@@ -441,59 +412,49 @@
         gap: 10px;
       }
 
-      .card-title {
-        font-size: 1.1rem;
-      }
-
-      .card-actions {
-        justify-content: flex-start;
-      }
+      .card-title { font-size: 1.1rem; }
+      .card-actions { justify-content: flex-start; }
 
       .card-actions .btn {
         flex: 1 1 auto;
         text-align: center;
       }
     }
+
+    @media (max-width: 420px) {
+      .dashboard-ops-grid { grid-template-columns: 1fr; }
+      .dashboard-kpi,
+      .dashboard-ops-card { padding: 13px; }
+      .dashboard-kpi-value { font-size: 1.7rem; }
+    }
   </style>
 </head>
 
 <body>
-
   <!-- BACKGROUND -->
-
   <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-one"></div>
-    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
   </div>
 
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
-
-  <nav class="navbar sticky-top topbar-glass py-3" style="z-index:20">
-    <div class="container" style="max-width:720px">
-
+  <nav class="navbar sticky-top topbar-glass z-2 py-3">
+    <div class="container" style="max-width:720px;">
       <div class="d-flex align-items-center justify-content-between gap-3 w-100">
-
         <div class="brand-wrapper">
-
-          <img
-            src="./logo.png"
-            alt="GSN Logo"
-            class="brand-logo"
-            onerror="this.style.display='none'"
-          >
+          <img src="./logo.png" alt="GSN Logo" class="brand-logo">
 
           <div class="brand-copy">
-
-            <div class="brand-label text-uppercase fw-medium mb-1">
+            <div
+              class="brand-label text-uppercase fw-medium mb-1"
+              style="font-size:.65rem;letter-spacing:.18em;color:#93c5fd;"
+            >
               GSN • Arsip Kajian
             </div>
 
-            <div class="brand-title">
-              Gigih Surya Nugraha
-            </div>
-
+            <div class="brand-title">Gigih Surya Nugraha</div>
           </div>
         </div>
 
@@ -517,23 +478,126 @@
               d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
             />
           </svg>
-
           <span>Segarkan</span>
         </button>
-
       </div>
     </div>
   </nav>
 
   <!-- MAIN -->
+  <main class="container position-relative py-4" style="z-index:10;max-width:720px;">
 
-  <main
-    class="container position-relative py-4"
-    style="z-index:10;max-width:720px"
-  >
+    <!-- EXECUTIVE OVERVIEW & OPERATIONAL DASHBOARD -->
+    <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4" aria-label="Dashboard operasional">
+
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+        <div>
+          <div class="dashboard-section-label mb-2">GSN MEDIA • PERFORMANCE</div>
+          <h1 class="font-savate mb-1" style="font-size:1.65rem;color:var(--lime);">
+            Executive Overview
+          </h1>
+          <div id="dashboardPeriodLabel" class="dashboard-subtitle">
+            Ringkasan periode berjalan
+          </div>
+        </div>
+
+        <div class="dashboard-period">
+          <select
+            id="dashboardMonth"
+            class="form-select py-2"
+            aria-label="Pilih bulan dashboard"
+            onchange="updateDashboard()"
+          >
+            <option value="ALL">Semua Bulan</option>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+
+          <select
+            id="dashboardYear"
+            class="form-select py-2"
+            aria-label="Pilih tahun dashboard"
+            onchange="updateDashboard()"
+          >
+            <option value="ALL">Semua Tahun</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- EXECUTIVE KPI -->
+      <div class="dashboard-grid mb-4">
+        <div class="dashboard-kpi">
+          <div class="dashboard-kpi-label">Total Kajian</div>
+          <div class="dashboard-kpi-value" id="dashTotal">—</div>
+          <div class="dashboard-subtitle">Seluruh agenda</div>
+        </div>
+
+        <div class="dashboard-kpi">
+          <div class="dashboard-kpi-label">Terlaksana</div>
+          <div class="dashboard-kpi-value" id="dashDone">—</div>
+          <div class="dashboard-subtitle">Agenda terlaksana</div>
+        </div>
+
+        <div class="dashboard-kpi">
+          <div class="dashboard-kpi-label">Rekaman Tersedia</div>
+          <div class="dashboard-kpi-value" id="dashRecorded">—</div>
+          <div class="dashboard-subtitle">Memiliki link rekaman</div>
+        </div>
+
+        <div class="dashboard-kpi">
+          <div class="dashboard-kpi-label">Tidak Diliput</div>
+          <div class="dashboard-kpi-value" id="dashNotCovered">—</div>
+          <div class="dashboard-subtitle">Agenda tanpa peliputan</div>
+        </div>
+      </div>
+
+      <!-- OPERATIONAL MONITORING -->
+      <div class="border-top pt-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <div>
+            <div class="dashboard-section-label mb-1">OPERATIONAL MONITORING</div>
+            <div class="small fw-medium">Perlu Tindak Lanjut</div>
+          </div>
+          <div class="dashboard-subtitle">Status berdasarkan data arsip</div>
+        </div>
+
+        <div class="dashboard-ops-grid">
+          <div class="dashboard-ops-card">
+            <div class="dashboard-kpi-label">Rekaman Belum Tersedia</div>
+            <div class="dashboard-ops-value" id="dashMissingRecording">—</div>
+            <div class="dashboard-subtitle">Terlaksana, tanpa link rekaman</div>
+          </div>
+
+          <div class="dashboard-ops-card">
+            <div class="dashboard-kpi-label">Belum Terlaksana</div>
+            <div class="dashboard-ops-value" id="dashUpcoming">—</div>
+            <div class="dashboard-subtitle">Agenda belum selesai</div>
+          </div>
+
+          <div class="dashboard-ops-card">
+            <div class="dashboard-kpi-label">Dibatalkan</div>
+            <div class="dashboard-ops-value" id="dashCancelled">—</div>
+            <div class="dashboard-subtitle">Agenda berstatus batal</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardUpdated" class="dashboard-subtitle mt-3">
+        Menunggu data dari database...
+      </div>
+    </section>
 
     <!-- SEARCH & FILTER -->
-
     <section class="glass-panel p-3 p-sm-4 shadow-lg mb-4">
 
       <div class="mb-3">
@@ -547,9 +611,7 @@
       </div>
 
       <!-- JENIS -->
-
       <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
-
         <button
           type="button"
           data-val="ALL"
@@ -576,13 +638,10 @@
         >
           Tematik
         </button>
-
       </div>
 
       <!-- FILTER -->
-
       <div class="filter-row mb-3">
-
         <select
           id="bulanFilter"
           onchange="filterList()"
@@ -599,6 +658,7 @@
           aria-label="Filter Status Kajian"
         >
           <option value="ALL">Semua Status Kajian</option>
+          <option value="Terlaksana">Terlaksana</option>
         </select>
 
         <select
@@ -611,102 +671,77 @@
           <option value="Sudah Disimpan">Sudah Disimpan</option>
           <option value="Belum Disimpan">Belum Disimpan</option>
         </select>
-
       </div>
 
       <!-- SUMMARY -->
-
       <div
         class="d-flex align-items-center justify-content-between pt-3 border-top"
-        style="font-size:.75rem;color:#94a3b8"
+        style="font-size:.75rem;color:#94a3b8;"
       >
-        <span id="summaryText">
-          Menghubungkan ke database...
-        </span>
+        <span id="summaryText">Menghubungkan ke database...</span>
 
         <button
           type="button"
           onclick="resetFilters()"
           class="btn btn-link p-0 text-decoration-none text-lime"
-          style="font-size:.75rem"
+          style="font-size:.75rem;"
         >
           Reset
         </button>
       </div>
-
     </section>
 
     <!-- LOADING -->
-
-    <div
-      id="loadingBox"
-      class="glass-panel p-4 text-center shadow"
-    >
+    <div id="loadingBox" class="glass-panel p-4 text-center shadow">
       <div
-        class="spinner-border spinner-border-sm me-2"
-        style="color:var(--lime)"
+        class="spinner-border spinner-border-sm text-lime me-2"
         role="status"
       ></div>
 
-      <span class="small" style="color:#cbd5e1">
+      <span class="small" style="color:#cbd5e1;">
         Memuat arsip kajian...
       </span>
     </div>
 
     <!-- ERROR -->
-
     <div
       id="errorBox"
       class="alert alert-danger d-none rounded-4"
-      style="background:rgba(127,29,29,.55);color:#fecaca"
+      style="background:rgba(127,29,29,.55);color:#fecaca;"
     >
-      <div class="fw-semibold small">
-        Gagal memuat data
-      </div>
-
+      <div class="fw-semibold small">Gagal memuat data</div>
       <div id="errorDetail" class="small mt-1"></div>
     </div>
 
     <!-- KAJIAN LIST -->
-
     <section id="kajianList" class="d-none"></section>
 
     <!-- EMPTY STATE -->
-
-    <div
-      id="emptyBox"
-      class="glass-panel p-5 text-center d-none"
-    >
-      <div class="fw-medium small" style="color:#e2e8f0">
+    <div id="emptyBox" class="glass-panel p-5 text-center d-none">
+      <div class="fw-medium small" style="color:#e2e8f0;">
         Data kajian tidak ditemukan
       </div>
 
-      <div class="small mt-1" style="color:#94a3b8">
+      <div class="small mt-1" style="color:#94a3b8;">
         Coba kata kunci lain atau ubah filter yang dipilih.
       </div>
     </div>
-
   </main>
 
   <!-- TOAST -->
-
   <div
     class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
-    style="z-index:1080"
+    style="z-index:1080;"
   >
     <div
       id="liveToast"
-      class="toast align-items-center border-0 rounded-pill px-3 py-1 shadow"
-      style="background:var(--lime);color:var(--navy)"
+      class="toast align-items-center border-0 rounded-pill px-3 py-1 bg-lime shadow"
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
     >
       <div class="d-flex">
-        <div
-          id="toastMessage"
-          class="toast-body small fw-medium py-1"
-        >
+        <div id="toastMessage" class="toast-body small fw-medium py-1">
           Link disalin
         </div>
       </div>
@@ -716,99 +751,89 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-
     /* =====================================
        CONFIGURATION
     ===================================== */
 
-    const API_URL =
+    var API_URL =
       'https://script.google.com/macros/s/AKfycbw96JFIWMsdebeGVJiTTdfheJFcZuNtSBa82szhfY2aX__MzNreq3ZeLuq72p6AcUgH/exec?format=json';
 
-    let dataset = [];
-    let selectedJenis = 'ALL';
+    var dataset = [];
+    var selectedJenis = 'ALL';
 
-    window.addEventListener('DOMContentLoaded', fetchKajian);
+    window.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('dashboardMonth').value =
+        String(new Date().getMonth() + 1).padStart(2, '0');
+
+      fetchKajian();
+    });
 
 
     /* =====================================
        FETCH DATA
     ===================================== */
 
-    async function fetchKajian() {
-
-      const loadingBox = document.getElementById('loadingBox');
-      const errorBox = document.getElementById('errorBox');
-      const kajianList = document.getElementById('kajianList');
-      const emptyBox = document.getElementById('emptyBox');
-      const syncIcon = document.getElementById('syncIcon');
+    function fetchKajian() {
+      var loadingBox = document.getElementById('loadingBox');
+      var errorBox = document.getElementById('errorBox');
+      var kajianList = document.getElementById('kajianList');
+      var emptyBox = document.getElementById('emptyBox');
+      var summaryText = document.getElementById('summaryText');
+      var syncIcon = document.getElementById('syncIcon');
 
       loadingBox.classList.remove('d-none');
       errorBox.classList.add('d-none');
       kajianList.classList.add('d-none');
       emptyBox.classList.add('d-none');
 
-      document.getElementById('summaryText').textContent =
-        'Memuat data...';
-
+      summaryText.textContent = 'Memuat data...';
       syncIcon.classList.add('spin-anim');
 
-      try {
-
-        const response = await fetch(API_URL, {
-          cache: 'no-store'
-        });
-
-        if (!response.ok) {
-          throw new Error(
-            'Gagal terhubung ke endpoint (' +
-            response.status +
-            ')'
-          );
-        }
-
-        const payload = await response.json();
-
-        if (
-          payload.status &&
-          payload.status !== 'ok'
-        ) {
-          throw new Error(
-            'API mengembalikan status: ' + payload.status
-          );
-        }
-
-        dataset = Array.isArray(payload)
-          ? payload
-          : (
-              Array.isArray(payload.data)
-                ? payload.data
-                : []
+      fetch(API_URL, { cache: 'no-store' })
+        .then(function(res) {
+          if (!res.ok) {
+            throw new Error(
+              'Gagal terhubung ke endpoint (' + res.status + ')'
             );
+          }
 
-        populateBulanOptions(dataset);
-        populateStatusOptions(dataset);
+          return res.json();
+        })
+        .then(function(payload) {
+          syncIcon.classList.remove('spin-anim');
 
-        loadingBox.classList.add('d-none');
+          var rows = Array.isArray(payload)
+            ? payload
+            : (
+                payload && Array.isArray(payload.data)
+                  ? payload.data
+                  : []
+              );
 
-        filterList();
+          dataset = rows;
 
-      } catch (error) {
+          populateDashboardYearOptions(dataset);
+          updateDashboard();
 
-        loadingBox.classList.add('d-none');
-        errorBox.classList.remove('d-none');
+          populateBulanOptions(dataset);
+          populateStatusOptions(dataset);
 
-        document.getElementById('errorDetail').textContent =
-          error.message ||
-          'Periksa URL Apps Script dan akses Web App (Anyone).';
+          loadingBox.classList.add('d-none');
+          filterList();
+        })
+        .catch(function(err) {
+          syncIcon.classList.remove('spin-anim');
 
-        document.getElementById('summaryText').textContent =
-          '0 data';
+          loadingBox.classList.add('d-none');
+          errorBox.classList.remove('d-none');
 
-      } finally {
+          document.getElementById('errorDetail').textContent =
+            (err && err.message) ||
+            'Pastikan URL Apps Script valid dan akses Web App diatur ke Anyone.';
 
-        syncIcon.classList.remove('spin-anim');
-
-      }
+          summaryText.textContent = '0 data';
+          updateDashboard();
+        });
     }
 
 
@@ -816,87 +841,179 @@
        DATE HELPERS
     ===================================== */
 
-    function stripDayPrefix(value) {
-
-      return String(value || '')
+    function stripDayPrefix(val) {
+      return String(val || '')
         .trim()
         .replace(/^[A-Za-zÀ-ÿ]+,\s*/, '');
-
     }
 
-    function extractDayPrefix(value) {
-
-      const match = String(value || '')
+    function extractDayPrefix(val) {
+      var m = String(val || '')
         .trim()
         .match(/^([A-Za-zÀ-ÿ]+),\s*/);
 
-      return match ? match[1] + ', ' : '';
-
+      return m ? m[1] + ', ' : '';
     }
 
-    function normalizeYear(value) {
+    function extractYearMonth(val) {
+      if (!val) return '';
 
-      let year = Number(value);
+      var s = stripDayPrefix(val);
 
-      if (year < 100) year += 2000;
+      var dmy = s.match(/^(\d{1,2})-(\d{1,2})-(\d{2,4})/);
 
-      return String(year);
+      if (dmy) {
+        var year = Number(dmy[3]);
+        if (year < 100) year += 2000;
 
-    }
-
-    function extractYearMonth(value) {
-
-      if (!value) return '';
-
-      const text = stripDayPrefix(value);
-
-      let match = text.match(
-        /^(\d{1,2})-(\d{1,2})-(\d{2,4})/
-      );
-
-      if (match) {
-        return normalizeYear(match[3]) +
-          '-' +
-          String(match[2]).padStart(2, '0');
+        return year + '-' + String(dmy[2]).padStart(2, '0');
       }
 
-      match = text.match(
-        /^(\d{4})-(\d{1,2})-(\d{1,2})/
-      );
+      var iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
 
-      if (match) {
-        return match[1] +
-          '-' +
-          String(match[2]).padStart(2, '0');
+      if (iso) {
+        return iso[1] + '-' + String(iso[2]).padStart(2, '0');
       }
 
-      match = text.match(
-        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/
-      );
+      var slash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
 
-      if (match) {
-        return normalizeYear(match[3]) +
-          '-' +
-          String(match[2]).padStart(2, '0');
+      if (slash) {
+        var yearSlash = Number(slash[3]);
+        if (yearSlash < 100) yearSlash += 2000;
+
+        return yearSlash + '-' + String(slash[2]).padStart(2, '0');
       }
 
       return '';
-
     }
 
-    function formatMonthLabel(yearMonth) {
+    function formatMonthLabel(ym) {
+      var parts = String(ym).split('-');
+      if (parts.length !== 2) return ym;
 
-      const parts = yearMonth.split('-');
-
-      return new Date(
+      var d = new Date(
         Number(parts[0]),
         Number(parts[1]) - 1,
         1
-      ).toLocaleDateString('id-ID', {
+      );
+
+      return d.toLocaleDateString('id-ID', {
         month: 'long',
         year: 'numeric'
       });
+    }
 
+
+    /* =====================================
+       EXECUTIVE & OPERATIONAL DASHBOARD
+    ===================================== */
+
+    function populateDashboardYearOptions(rows) {
+      var select = document.getElementById('dashboardYear');
+      var previous = select.value;
+      var years = new Set();
+
+      rows.forEach(function(row) {
+        var ym = extractYearMonth(row.tanggal);
+        if (ym) years.add(ym.slice(0, 4));
+      });
+
+      var currentYear = String(new Date().getFullYear());
+      years.add(currentYear);
+
+      var sortedYears = Array.from(years).sort().reverse();
+
+      select.innerHTML =
+        '<option value="ALL">Semua Tahun</option>' +
+        sortedYears.map(function(year) {
+          return '<option value="' + esc(year) + '">' +
+            esc(year) +
+            '</option>';
+        }).join('');
+
+      if (previous && Array.from(select.options).some(function(opt) {
+        return opt.value === previous;
+      })) {
+        select.value = previous;
+      } else {
+        select.value = currentYear;
+      }
+
+      var monthSelect = document.getElementById('dashboardMonth');
+
+      if (!monthSelect.value) {
+        monthSelect.value =
+          String(new Date().getMonth() + 1).padStart(2, '0');
+      }
+    }
+
+    function updateDashboard() {
+      var month = document.getElementById('dashboardMonth').value;
+      var year = document.getElementById('dashboardYear').value;
+
+      var selectedRows = dataset.filter(function(row) {
+        var ym = extractYearMonth(row.tanggal);
+        if (!ym) return false;
+
+        var rowYear = ym.slice(0, 4);
+        var rowMonth = ym.slice(5, 7);
+
+        return (year === 'ALL' || rowYear === year) &&
+               (month === 'ALL' || rowMonth === month);
+      });
+
+      function statusIs(row, expected) {
+        return String(row.status || '').trim().toLowerCase() ===
+          expected.toLowerCase();
+      }
+
+      var total = selectedRows.length;
+
+      var done = selectedRows.filter(function(row) {
+        return statusIs(row, 'Terlaksana');
+      }).length;
+
+      var recorded = selectedRows.filter(function(row) {
+        return !!cleanUrl(row.link_rekaman);
+      }).length;
+
+      var notCovered = selectedRows.filter(function(row) {
+        return statusIs(row, 'Tidak Diliput');
+      }).length;
+
+      var missingRecording = selectedRows.filter(function(row) {
+        return statusIs(row, 'Terlaksana') &&
+          !cleanUrl(row.link_rekaman);
+      }).length;
+
+      var upcoming = selectedRows.filter(function(row) {
+        return statusIs(row, 'Belum Terlaksana');
+      }).length;
+
+      var cancelled = selectedRows.filter(function(row) {
+        return statusIs(row, 'Dibatalkan');
+      }).length;
+
+      document.getElementById('dashTotal').textContent = total;
+      document.getElementById('dashDone').textContent = done;
+      document.getElementById('dashRecorded').textContent = recorded;
+      document.getElementById('dashNotCovered').textContent = notCovered;
+      document.getElementById('dashMissingRecording').textContent =
+        missingRecording;
+      document.getElementById('dashUpcoming').textContent = upcoming;
+      document.getElementById('dashCancelled').textContent = cancelled;
+
+      var monthLabel = month === 'ALL'
+        ? 'Semua Bulan'
+        : document.getElementById('dashboardMonth').selectedOptions[0].text;
+
+      var yearLabel = year === 'ALL' ? 'Semua Tahun' : year;
+
+      document.getElementById('dashboardPeriodLabel').textContent =
+        'Ringkasan ' + monthLabel + ' ' + yearLabel;
+
+      document.getElementById('dashboardUpdated').textContent =
+        total + ' agenda masuk dalam periode ini • Dashboard tidak dipengaruhi filter arsip di bawah.';
     }
 
 
@@ -905,84 +1022,66 @@
     ===================================== */
 
     function populateBulanOptions(rows) {
+      var select = document.getElementById('bulanFilter');
+      var current = select.value;
+      var months = new Set();
 
-      const select = document.getElementById('bulanFilter');
-      const current = select.value;
+      rows.forEach(function(row) {
+        var ym = extractYearMonth(row.tanggal);
+        if (ym) months.add(ym);
+      });
 
-      const months = [
-        ...new Set(
-          rows
-            .map(row => extractYearMonth(row.tanggal))
-            .filter(Boolean)
-        )
-      ].sort().reverse();
+      var sorted = Array.from(months).sort().reverse();
 
-      select.innerHTML =
-        '<option value="ALL">Semua Bulan</option>' +
-        months.map(month =>
-          `<option value="${esc(month)}">${esc(formatMonthLabel(month))}</option>`
-        ).join('');
+      var options = [
+        '<option value="ALL">Semua Bulan</option>'
+      ];
 
-      select.value = months.includes(current)
+      sorted.forEach(function(ym) {
+        options.push(
+          '<option value="' + esc(ym) + '">' +
+          esc(formatMonthLabel(ym)) +
+          '</option>'
+        );
+      });
+
+      select.innerHTML = options.join('');
+
+      select.value = sorted.includes(current)
         ? current
         : 'ALL';
-
     }
 
 
     function populateStatusOptions(rows) {
+      var select = document.getElementById('statusKajianFilter');
+      var current = select.value;
+      var statuses = new Set(['Terlaksana']);
 
-      const select = document.getElementById('statusKajianFilter');
-      const current = select.value;
-
-      const statuses = [
-        ...new Set(
-          rows
-            .map(row => String(row.status || '').trim())
-            .filter(Boolean)
-        )
-      ];
-
-      const preferred = [
-        'Terlaksana',
-        'Dibatalkan',
-        'Belum Terlaksana',
-        'Tidak Diliput'
-      ];
-
-      statuses.sort((a, b) => {
-
-        const ai = preferred.findIndex(
-          item => item.toLowerCase() === a.toLowerCase()
-        );
-
-        const bi = preferred.findIndex(
-          item => item.toLowerCase() === b.toLowerCase()
-        );
-
-        if (ai < 0 && bi < 0) {
-          return a.localeCompare(b, 'id');
-        }
-
-        if (ai < 0) return 1;
-        if (bi < 0) return -1;
-
-        return ai - bi;
-
+      rows.forEach(function(row) {
+        var status = String(row.status || '').trim();
+        if (status) statuses.add(status);
       });
 
-      select.innerHTML =
-        '<option value="ALL">Semua Status Kajian</option>' +
-        statuses.map(status =>
-          `<option value="${esc(status)}">${esc(status)}</option>`
-        ).join('');
+      var options = [
+        '<option value="ALL">Semua Status Kajian</option>'
+      ];
 
-      select.value = statuses.some(
-        status => status.toLowerCase() === current.toLowerCase()
-      )
-        ? current
-        : 'ALL';
+      Array.from(statuses).forEach(function(status) {
+        options.push(
+          '<option value="' + esc(status) + '">' +
+          esc(status) +
+          '</option>'
+        );
+      });
 
+      select.innerHTML = options.join('');
+
+      var exists = Array.from(select.options).some(function(option) {
+        return option.value === current;
+      });
+
+      select.value = exists ? current : 'ALL';
     }
 
 
@@ -991,56 +1090,61 @@
     ===================================== */
 
     function selectJenis(value) {
-
       selectedJenis = value;
 
-      document.querySelectorAll('.chip-btn').forEach(button => {
+      document.querySelectorAll('.chip-btn').forEach(function(button) {
+        var active = button.getAttribute('data-val') === value;
 
-        const active = button.dataset.val === value;
-
-        button.className =
-          'btn btn-sm rounded-pill px-3 ' +
-          (active ? 'btn-lime' : 'btn-ghost-dark') +
-          ' chip-btn';
-
+        button.className = active
+          ? 'btn btn-sm rounded-pill px-3 btn-lime chip-btn'
+          : 'btn btn-sm rounded-pill px-3 btn-ghost-dark chip-btn';
       });
 
       filterList();
-
     }
 
 
     function resetFilters() {
-
       document.getElementById('keywordInput').value = '';
       document.getElementById('bulanFilter').value = 'ALL';
       document.getElementById('statusKajianFilter').value = 'ALL';
       document.getElementById('gdriveFilter').value = 'ALL';
 
       selectJenis('ALL');
-
     }
 
 
     function filterList() {
+      var keyword = (
+        document.getElementById('keywordInput').value || ''
+      ).trim().toLowerCase();
 
-      const keyword = document
-        .getElementById('keywordInput')
-        .value
-        .trim()
-        .toLowerCase();
+      var bulan = document.getElementById('bulanFilter').value;
+      var status = document.getElementById('statusKajianFilter').value;
+      var gdrive = document.getElementById('gdriveFilter').value;
 
-      const month = document.getElementById('bulanFilter').value;
-      const status = document.getElementById('statusKajianFilter').value;
-      const gdrive = document.getElementById('gdriveFilter').value;
+      var filtered = dataset.filter(function(row) {
+        var jenis = String(row.jenis || '').trim();
+        var ym = extractYearMonth(row.tanggal);
+        var statusKajian = String(row.status || '').trim();
+        var statusGdrive = String(row.status_gdrive || '').trim();
 
-      const filtered = dataset.filter(row => {
+        var matchJenis =
+          selectedJenis === 'ALL' ||
+          jenis.toLowerCase() === selectedJenis.toLowerCase();
 
-        const jenis = String(row.jenis || '').trim();
-        const statusKajian = String(row.status || '').trim();
-        const statusGdrive = String(row.status_gdrive || '').trim();
+        var matchBulan =
+          bulan === 'ALL' || ym === bulan;
 
-        const searchable = [
+        var matchStatus =
+          status === 'ALL' ||
+          statusKajian.toLowerCase() === status.toLowerCase();
+
+        var matchGdrive =
+          gdrive === 'ALL' ||
+          statusGdrive.toLowerCase() === gdrive.toLowerCase();
+
+        var textBlob = [
           row.judul,
           row.lokasi,
           row.operator,
@@ -1049,72 +1153,25 @@
           row.catatan,
           row.jenis,
           row.status_gdrive
-        ].join(' ').toLowerCase();
+        ]
+          .map(function(value) {
+            return String(value || '').toLowerCase();
+          })
+          .join(' ');
+
+        var matchKeyword =
+          !keyword || textBlob.includes(keyword);
 
         return (
-
-          (
-            selectedJenis === 'ALL' ||
-            jenis.toLowerCase() === selectedJenis.toLowerCase()
-          ) &&
-
-          (
-            month === 'ALL' ||
-            extractYearMonth(row.tanggal) === month
-          ) &&
-
-          (
-            status === 'ALL' ||
-            statusKajian.toLowerCase() === status.toLowerCase()
-          ) &&
-
-          (
-            gdrive === 'ALL' ||
-            statusGdrive.toLowerCase() === gdrive.toLowerCase()
-          ) &&
-
-          (
-            !keyword ||
-            searchable.includes(keyword)
-          )
-
+          matchJenis &&
+          matchBulan &&
+          matchStatus &&
+          matchGdrive &&
+          matchKeyword
         );
-
       });
 
       renderList(filtered);
-
-    }
-
-
-    /* =====================================
-       STATUS BADGE COLOR
-    ===================================== */
-
-    function getStatusClass(status) {
-
-      const normalized = String(status || '')
-        .trim()
-        .toLowerCase();
-
-      if (normalized === 'terlaksana') {
-        return 'status-terlaksana';
-      }
-
-      if (normalized === 'dibatalkan') {
-        return 'status-dibatalkan';
-      }
-
-      if (normalized === 'belum terlaksana') {
-        return 'status-belum';
-      }
-
-      if (normalized === 'tidak diliput') {
-        return 'status-tidak-diliput';
-      }
-
-      return 'status-default';
-
     }
 
 
@@ -1123,168 +1180,140 @@
     ===================================== */
 
     function renderList(items) {
+      var kajianList = document.getElementById('kajianList');
+      var emptyBox = document.getElementById('emptyBox');
+      var summaryText = document.getElementById('summaryText');
 
-      const list = document.getElementById('kajianList');
-      const empty = document.getElementById('emptyBox');
-
-      document.getElementById('summaryText').textContent =
-        `${items.length} dari ${dataset.length} kajian`;
+      summaryText.textContent =
+        items.length + ' dari ' + dataset.length + ' kajian';
 
       if (!items.length) {
-
-        list.classList.add('d-none');
-        list.innerHTML = '';
-
-        empty.classList.remove('d-none');
-
+        kajianList.classList.add('d-none');
+        kajianList.innerHTML = '';
+        emptyBox.classList.remove('d-none');
         return;
-
       }
 
-      empty.classList.add('d-none');
-      list.classList.remove('d-none');
+      emptyBox.classList.add('d-none');
+      kajianList.classList.remove('d-none');
 
-      list.innerHTML = items.map(row => {
+      kajianList.innerHTML = items.map(function(row) {
+        var judul = esc(row.judul || 'Tanpa Judul');
+        var tanggal = esc(formatDateTime(row.tanggal));
 
-        const title = esc(row.judul || 'Tanpa Judul');
-        const date = esc(formatDateTime(row.tanggal));
+        var jenisRaw = String(row.jenis || 'Umum').trim();
+        var jenis = esc(jenisRaw);
 
-        const jenisRaw = String(row.jenis || 'Umum').trim();
-        const jenis = esc(jenisRaw);
+        var lokasi = esc(row.lokasi || '-');
+        var operator = esc(row.operator || '-');
 
-        const lokasi = esc(row.lokasi || '-');
-        const operator = esc(row.operator || '-');
+        var statusAgenda = String(row.status || '').trim();
+        var statusGdrive = String(row.status_gdrive || '').trim();
+        var catatan = String(row.catatan || '').trim();
 
-        const status = String(row.status || '').trim();
-        const gdrive = String(row.status_gdrive || '').trim();
-        const notes = String(row.catatan || '').trim();
+        var rekamanUrl = cleanUrl(row.link_rekaman);
+        var yt4kUrl = cleanUrl(row.link_rekaman_yt_4k);
+        var liveUrl = cleanUrl(row.link_livestreaming);
 
-        const recordUrl = cleanUrl(row.link_rekaman);
-        const ytUrl = cleanUrl(row.link_rekaman_yt_4k);
-        const liveUrl = cleanUrl(row.link_livestreaming);
+        /* Badge jenis */
+        var isTematik = jenisRaw.toLowerCase() === 'tematik';
 
-        /* Jenis badge */
+        var jenisStyle = isTematik
+          ? 'background:rgba(59,130,246,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.35);'
+          : 'background:rgba(200,245,0,.16);color:#C8F500;border:1px solid rgba(200,245,0,.35);';
 
-        const jenisStyle =
-          jenisRaw.toLowerCase() === 'tematik'
-            ? 'background:rgba(59,130,246,.18);color:#93c5fd;border:1px solid rgba(96,165,250,.35);'
-            : 'background:rgba(200,245,0,.16);color:#C8F500;border:1px solid rgba(200,245,0,.35);';
+        /* Badge GDrive */
+        var isSaved = statusGdrive.toLowerCase().includes('sudah');
 
-        /* Status kajian badge */
+        var gdriveStyle = isSaved
+          ? 'background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);'
+          : 'background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.35);';
 
-        const statusBadge = status
-          ? `<span class="badge rounded-pill fw-normal ${getStatusClass(status)}" style="font-size:.68rem">${esc(status)}</span>`
+        var agendaBadge = statusAgenda
+          ? '<span class="badge rounded-pill fw-normal" style="background:rgba(51,65,85,.85);color:#cbd5e1;border:1px solid rgba(148,163,184,.25);font-size:.68rem;">' +
+              esc(statusAgenda) +
+            '</span>'
           : '';
 
-        /* GDrive badge */
-
-        const gdriveClass =
-          gdrive.toLowerCase().includes('sudah')
-            ? 'gdrive-saved'
-            : 'gdrive-pending';
-
-        const gdriveBadge = gdrive
-          ? `<span class="badge rounded-pill fw-normal ${gdriveClass}" style="font-size:.68rem">GDrive: ${esc(gdrive)}</span>`
+        var gdriveBadge = statusGdrive
+          ? '<span class="badge rounded-pill fw-normal" style="' +
+              gdriveStyle +
+              'font-size:.68rem;">GDrive: ' +
+              esc(statusGdrive) +
+            '</span>'
           : '';
 
         /* Action buttons */
+        var buttons = [];
 
-        const buttons = [];
-
-        if (recordUrl) {
-
+        if (rekamanUrl) {
           buttons.push(
-            `<button type="button" data-copy-url="${esc(recordUrl)}" class="btn btn-sm btn-ghost-dark rounded-3 px-3 py-2">Salin Link</button>`
+            '<button type="button" onclick="copyLink(\'' +
+            esc(rekamanUrl) +
+            '\')" class="btn btn-sm btn-ghost-dark rounded-3 px-3 py-2">Salin Link</button>'
           );
 
           buttons.push(
-            `<a href="${esc(recordUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3 py-2">Rekaman GDrive</a>`
+            '<a href="' +
+            esc(rekamanUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lime rounded-3 px-3 py-2">Rekaman GDrive</a>'
           );
-
         }
 
-        if (ytUrl) {
-
+        if (yt4kUrl) {
           buttons.push(
-            `<a href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt4k rounded-3 px-3 py-2">YT 4K</a>`
+            '<a href="' +
+            esc(yt4kUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-yt4k rounded-3 px-3 py-2">YT 4K</a>'
           );
-
         }
 
         if (liveUrl) {
-
           buttons.push(
-            `<a href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-live rounded-3 px-3 py-2">Livestream</a>`
+            '<a href="' +
+            esc(liveUrl) +
+            '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-live rounded-3 px-3 py-2">Livestream</a>'
           );
-
         }
 
-        const actions = buttons.length
-          ? `<div class="card-actions">${buttons.join('')}</div>`
-          : `
-            <div class="card-actions">
-              <span class="badge rounded-3 px-3 py-2" style="background:rgba(30,41,59,.75);color:#94a3b8">
-                Belum Ada Link
-              </span>
-            </div>
-          `;
+        var actionsHtml = buttons.length
+          ? '<div class="card-actions">' + buttons.join('') + '</div>'
+          : '<div class="card-actions"><span class="badge rounded-3 px-3 py-2" style="background:rgba(30,41,59,.75);color:#64748b;">Belum Ada Link</span></div>';
 
-        return `
-          <article class="glass-panel kajian-card">
+        var notesHtml = catatan
+          ? '<div class="card-notes">' + esc(catatan) + '</div>'
+          : '';
 
-            <div class="card-header-info">
-
-              <div class="card-badges">
-
-                <span
-                  class="badge rounded-pill fw-medium"
-                  style="${jenisStyle}font-size:.68rem"
-                >
-                  ${jenis}
-                </span>
-
-                ${statusBadge}
-                ${gdriveBadge}
-
-              </div>
-
-              <time class="card-date">
-                ${date}
-              </time>
-
-            </div>
-
-            <h2 class="card-title">
-              ${title}
-            </h2>
-
-            <div class="card-details">
-
-              <div>
-                <span style="color:#94a3b8">Lokasi:</span>
-                ${lokasi}
-              </div>
-
-              <div>
-                <span style="color:#94a3b8">Operator:</span>
-                ${operator}
-              </div>
-
-            </div>
-
-            ${
-              notes
-                ? `<div class="card-notes">${esc(notes)}</div>`
-                : ''
-            }
-
-            ${actions}
-
-          </article>
-        `;
-
+        return (
+          '<article class="glass-panel kajian-card">' +
+            '<div class="card-header-info">' +
+              '<div class="card-badges">' +
+                '<span class="badge rounded-pill fw-medium" style="' +
+                  jenisStyle +
+                  'font-size:.68rem;">' +
+                  jenis +
+                '</span>' +
+                agendaBadge +
+                gdriveBadge +
+              '</div>' +
+              '<time class="card-date">' + tanggal + '</time>' +
+            '</div>' +
+            '<h2 class="card-title">' + judul + '</h2>' +
+            '<div class="card-details">' +
+              '<div>' +
+                '<span style="color:#94a3b8;">Lokasi:</span> ' +
+                lokasi +
+              '</div>' +
+              '<div>' +
+                '<span style="color:#94a3b8;">Operator:</span> ' +
+                operator +
+              '</div>' +
+            '</div>' +
+            notesHtml +
+            actionsHtml +
+          '</article>'
+        );
       }).join('');
-
     }
 
 
@@ -1292,55 +1321,21 @@
        COPY LINK
     ===================================== */
 
-    document.addEventListener('click', event => {
-
-      const button = event.target.closest('[data-copy-url]');
-
-      if (button) {
-        copyLink(button.dataset.copyUrl);
-      }
-
-    });
-
-
-    async function copyLink(url) {
-
-      try {
-
-        if (navigator.clipboard && window.isSecureContext) {
-
-          await navigator.clipboard.writeText(url);
-
-        } else {
-
-          const field = document.createElement('textarea');
-
-          field.value = url;
-          field.style.position = 'fixed';
-          field.style.opacity = '0';
-
-          document.body.appendChild(field);
-
-          field.select();
-
-          const success = document.execCommand('copy');
-
-          document.body.removeChild(field);
-
-          if (!success) {
-            throw new Error('Gagal menyalin link');
-          }
-
-        }
-
+    function copyLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(function() {
+            showToast('Link rekaman disalin');
+          });
+      } else {
+        var temp = document.createElement('textarea');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
         showToast('Link rekaman disalin');
-
-      } catch (error) {
-
-        showToast('Tidak dapat menyalin link');
-
       }
-
     }
 
 
@@ -1349,14 +1344,16 @@
     ===================================== */
 
     function showToast(message) {
-
       document.getElementById('toastMessage').textContent = message;
 
-      bootstrap.Toast.getOrCreateInstance(
-        document.getElementById('liveToast'),
-        {delay:1800}
-      ).show();
+      var toastElement = document.getElementById('liveToast');
 
+      var toast = bootstrap.Toast.getOrCreateInstance(
+        toastElement,
+        { delay: 1800 }
+      );
+
+      toast.show();
     }
 
 
@@ -1365,91 +1362,91 @@
     ===================================== */
 
     function formatDateTime(value) {
-
       if (!value) return '-';
 
-      const raw = String(value).trim();
-      const prefix = extractDayPrefix(raw);
-      const text = stripDayPrefix(raw);
+      var raw = String(value).trim();
+      var dayPrefix = extractDayPrefix(raw);
+      var s = stripDayPrefix(raw);
 
-      let match = text.match(
-        /^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
-      );
-
-      if (match) {
-
-        return buildDate(
-          normalizeYear(match[3]),
-          match[2],
-          match[1],
-          match[4],
-          match[5],
-          prefix
-        );
-
-      }
-
-      match = text.match(
-        /^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/
-      );
-
-      if (match) {
-
-        return buildDate(
-          match[1],
-          match[2],
-          match[3],
-          match[4],
-          match[5],
-          prefix
-        );
-
-      }
-
-      match = text.match(
+      var patterns = [
+        /^(\d{1,2})-(\d{1,2})-(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/,
+        /^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/,
         /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/
-      );
+      ];
+
+      var match;
+
+      /* DD-MM-YYYY */
+      match = s.match(patterns[0]);
 
       if (match) {
+        var year = Number(match[3]);
+        if (year < 100) year += 2000;
 
         return buildDate(
-          normalizeYear(match[3]),
-          match[2],
-          match[1],
+          year,
+          Number(match[2]),
+          Number(match[1]),
           match[4],
           match[5],
-          prefix
+          dayPrefix
         );
+      }
 
+      /* YYYY-MM-DD */
+      match = s.match(patterns[1]);
+
+      if (match) {
+        return buildDate(
+          Number(match[1]),
+          Number(match[2]),
+          Number(match[3]),
+          match[4],
+          match[5],
+          dayPrefix
+        );
+      }
+
+      /* DD/MM/YYYY */
+      match = s.match(patterns[2]);
+
+      if (match) {
+        var yearSlash = Number(match[3]);
+        if (yearSlash < 100) yearSlash += 2000;
+
+        return buildDate(
+          yearSlash,
+          Number(match[2]),
+          Number(match[1]),
+          match[4],
+          match[5],
+          dayPrefix
+        );
       }
 
       return raw;
-
     }
 
 
     function buildDate(year, month, day, hour, minute, prefix) {
-
-      const date = new Date(
-        Number(year),
-        Number(month) - 1,
-        Number(day)
-      );
+      var date = new Date(year, month - 1, day);
 
       if (isNaN(date.getTime())) return '-';
 
-      const formatted = date.toLocaleDateString('id-ID', {
+      var formatted = date.toLocaleDateString('id-ID', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       });
 
-      const time = hour !== undefined
-        ? ` • ${String(hour).padStart(2,'0')}:${minute}`
+      var time = hour
+        ? ' • ' +
+          String(hour).padStart(2, '0') +
+          ':' +
+          minute
         : '';
 
       return prefix + formatted + time;
-
     }
 
 
@@ -1457,29 +1454,25 @@
        URL & HTML HELPERS
     ===================================== */
 
-    function cleanUrl(value) {
+    function cleanUrl(raw) {
+      if (!raw) return '';
 
-      const url = String(value || '').trim();
+      var value = String(raw).trim();
 
-      return /^https?:\/\//i.test(url)
-        ? url
+      return /^https?:\/\//i.test(value)
+        ? value
         : '';
-
     }
 
 
     function esc(value) {
-
-      return String(value ?? '')
+      return String(value)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-
     }
-
   </script>
-
 </body>
 </html>
